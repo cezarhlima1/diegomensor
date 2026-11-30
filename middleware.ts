@@ -1,5 +1,8 @@
 import { createServerClient } from "@supabase/ssr";
+import { isAuthRetryableFetchError } from "@supabase/supabase-js";
 import { NextResponse, type NextRequest } from "next/server";
+
+const TEMPO_LIMITE_MS = 8_000;
 
 /**
  * Protege as rotas da área logada (/calculadora e /conta) e renova a sessão
@@ -23,9 +26,32 @@ export async function middleware(request: NextRequest) {
     return redirectParaLogin(request);
   }
 
+  // O prazo cobre a validação, a renovação e a consulta ao perfil, inclusive
+  // o tempo gasto em novas tentativas internas do SDK.
+  const controller = new AbortController();
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const prazo = new Promise<NextResponse>((resolve) => {
+    timer = setTimeout(() => {
+      console.warn("middleware: prazo do Supabase excedido", request.nextUrl.pathname);
+      resolve(respostaTemporariamenteIndisponivel());
+      controller.abort();
+    }, TEMPO_LIMITE_MS);
+  });
+
+  try {
+    return await Promise.race([validarAcesso(request, url, anonKey, controller.signal), prazo]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function validarAcesso(request: NextRequest, url: string, anonKey: string, signal: AbortSignal) {
   let response = NextResponse.next({ request });
 
   const supabase = createServerClient(url, anonKey, {
+    global: {
+      fetch: (input, init) => fetch(input, { ...init, signal }),
+    },
     cookies: {
       getAll() {
         return request.cookies.getAll();
@@ -46,7 +72,12 @@ export async function middleware(request: NextRequest) {
   // quando necessário (por isso não usar getSession() aqui).
   const {
     data: { user },
+    error,
   } = await supabase.auth.getUser();
+
+  if (isAuthRetryableFetchError(error)) {
+    return respostaTemporariamenteIndisponivel();
+  }
 
   if (!user) {
     return redirectParaLogin(request);
@@ -64,6 +95,7 @@ export async function middleware(request: NextRequest) {
       .from("profiles")
       .select("is_super_admin, crm_access")
       .eq("id", user.id)
+      .retry(false)
       .maybeSingle();
     if (!emailPermitido && !perfilCrm?.is_super_admin && !perfilCrm?.crm_access) {
       const destino = request.nextUrl.clone();
@@ -78,6 +110,7 @@ export async function middleware(request: NextRequest) {
     .from("profiles")
     .select("is_super_admin, license_expiry_at")
     .eq("id", user.id)
+    .retry(false)
     .single();
 
   const ehRotaAdmin = request.nextUrl.pathname.startsWith("/admin");
@@ -108,6 +141,17 @@ export async function middleware(request: NextRequest) {
   }
 
   return response;
+}
+
+function respostaTemporariamenteIndisponivel() {
+  return new NextResponse("Serviço temporariamente indisponível. Tente novamente em instantes.", {
+    status: 503,
+    headers: {
+      "Cache-Control": "no-store",
+      "Content-Type": "text/plain; charset=utf-8",
+      "Retry-After": "10",
+    },
+  });
 }
 
 function redirectParaLogin(request: NextRequest) {
