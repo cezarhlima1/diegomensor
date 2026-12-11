@@ -475,16 +475,15 @@
 }
 .lotHeader {
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 12px 20px;
+  gap: 10px;
   padding: clamp(17px, 3.2vw, 29px);
   border-bottom: 1px solid #7dc5df;
   background:
     radial-gradient(ellipse at 91% 0%,#296d92 0%,transparent 53%),
     linear-gradient(110deg,#0c2841,#143c5d);
-  text-align: left;
+  text-align: center;
 }
 .theme .light .lotHeader h3 {
   color: #f3fcff;
@@ -530,12 +529,11 @@
 }
 .ticketHeading {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 6px 12px;
+  gap: 6px;
   padding: clamp(12px, 2.45vw, 22px) clamp(12px, 2.8vw, 25px) 0;
-  text-align: left;
+  text-align: center;
 }
 .ticketHeading h4 {
   font-family: var(--font-archivo),sans-serif;
@@ -555,7 +553,7 @@
   text-transform: uppercase;
   letter-spacing: .04em;
 }
-.ticketValue { display: grid; justify-items: start; gap: 5px; padding: 13px clamp(12px, 2.8vw, 25px) clamp(15px, 2.5vw, 23px); text-align: left; }
+.ticketValue { display: grid; justify-items: center; gap: 5px; padding: 13px clamp(12px, 2.8vw, 25px) clamp(15px, 2.5vw, 23px); text-align: center; }
 .theme .price {
   display: inline-flex;
   align-items: baseline;

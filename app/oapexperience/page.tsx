@@ -213,7 +213,7 @@ export default function OapExperiencePage() {
 
         <section id="ingressos" className={`${layout.section} ${styles.light} ${styles.offer}`}>
           <div className={layout.narrow} data-motion>
-            <h2 className={styles.offerLead}>Tu já aprendeu a construir uma oficina. <em>Agora precisa aprender a administrar uma empresa.</em></h2>
+            <h2 className={styles.offerLead}>Tu já aprendeu a tocar uma oficina. <em>Agora precisa aprender a administrar uma empresa.</em></h2>
             <p className={styles.eyebrow}>OAP EXPERIENCE — SEGUNDA EDIÇÃO</p>
             <div className={`${layout.eventDate} ${styles.eventDate}`}>
               <span><Calendar aria-hidden="true" />30 de janeiro de 2027</span><span>Blumenau/SC</span>
