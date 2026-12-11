@@ -121,7 +121,7 @@ export default function TicketOffer({ initialTime, checkout, children }: { initi
         <span className={`${layout.urgencyLabel} ${styles.urgencyLabel}`}>
           <span>
             {zeroOpen ? "LOTE ZERO LIBERADO" : "LOTE 01 LIBERADO"}
-            {zeroOpen && <small>{countdownStarted ? "Virada em 12/12 às 19h" : "Contagem começa às 19h"}</small>}
+            {zeroOpen && <small>Virada em 12/12 às 19h</small>}
           </span>
         </span>
         {zeroOpen && <span className={layout.timer} role="timer" aria-live="off">{clock}</span>}
@@ -135,7 +135,7 @@ export default function TicketOffer({ initialTime, checkout, children }: { initi
               <p>A melhor condição de ingresso desta edição.</p>
             </div>
             <div className={styles.countdownGroup}>
-              <strong>{countdownStarted ? "TEMPO PARA A VIRADA DE LOTE" : "CONTAGEM COMEÇA ÀS 19H"}</strong>
+              <strong>TEMPO PARA A VIRADA DE LOTE</strong>
               <div className={styles.countdown} role="timer" aria-live="off">{clock}</div>
             </div>
           </div>

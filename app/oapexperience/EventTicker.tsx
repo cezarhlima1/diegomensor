@@ -15,7 +15,7 @@ export default function EventTicker() {
         <div className={styles.tickerTrack}>
           {[false, true].map(duplicate => (
             <div key={String(duplicate)} className={styles.tickerGroup} aria-hidden={duplicate || undefined}>
-              {[1, 2, 3, 4].map(repeat => <span key={repeat}>{message}</span>)}
+              {[1, 2, 3, 4, 5, 6, 7, 8].map(repeat => <span key={repeat}>{message}</span>)}
             </div>
           ))}
         </div>

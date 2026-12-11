@@ -62,6 +62,15 @@ const inclusions = [
 
 const managementAction = "Quero gestão pra minha oficina em 2027";
 
+const openingPhotos = [
+  { file: "diego-com-a-turma", alt: "Diego Mensor ao lado do quadro, diante dos participantes" },
+  { file: "caderno-de-anotacoes", alt: "Caderno de anotações de um participante da imersão" },
+  { file: "diego-no-treinamento", alt: "Diego Mensor explicando processos de oficina", inverted: true },
+  { file: "materiais-da-imersao", alt: "Cadernos e materiais nas cadeiras dos participantes", inverted: true },
+  { file: "aula-na-oficina", alt: "Diego Mensor falando com os participantes na oficina", inverted: true },
+  { file: "diego-apresentando", alt: "Diego Mensor apresentando para a turma na oficina" },
+];
+
 const faqs = [
   { q: "O evento é presencial?", a: "Sim. O OAP Experience é 100% presencial e acontece no sábado, 30 de janeiro de 2027." },
   { q: "Qual é o local do evento?", a: "O evento será em Blumenau, Santa Catarina. A equipe vai confirmar o endereço completo até 30 de dezembro de 2026." },
@@ -93,20 +102,36 @@ export default function OapExperiencePage() {
       <main>
         <section className={`${layout.hero} ${styles.hero}`}>
           <ScrollOpening
+            className={styles.mosaicOpening}
             artwork={
               <div className={styles.artwork}>
-                <span className={styles.artworkEdition} aria-hidden="true">SEGUNDA <b>EDIÇÃO</b></span>
-                <Image className={styles.openingImage} src="/oapexperience/imersao-na-oficina.webp" fill sizes="100vw" priority alt="Diego Mensor falando a uma turma dentro da oficina" />
+                <div className={styles.photoMosaic}>
+                  {openingPhotos.map(({ file, alt, inverted }, index) => (
+                    <div className={styles.mosaicTile} key={file}>
+                      <Image
+                        className={styles.openingImage}
+                        data-inverted={inverted || undefined}
+                        src={`/oapexperience/mosaico/${file}.webp`}
+                        fill
+                        sizes="(max-width: 767px) 33vw, 17vw"
+                        priority={index === 0}
+                        loading={index === 0 ? undefined : "eager"}
+                        alt={alt}
+                      />
+                    </div>
+                  ))}
+                </div>
               </div>
             }
-            brand={<>
-              <p className={styles.eyebrow}>VAGAS LIMITADAS • EVENTO PRESENCIAL</p>
-              <h1 className={styles.brand}>OAP EXPERIENCE <span>SEGUNDA EDIÇÃO</span></h1>
-            </>}
+            brand={
+              <h1 className={styles.brand}>
+                <Image src="/oapexperience/logo-oap-experience.webp" width={960} height={640} sizes="(max-width: 767px) 75vw, 390px" alt="OAP Experience — Segunda edição" />
+              </h1>
+            }
           >
             <div id="promessa" className={layout.heroCopy}>
               <h2 className={styles.promise}>Um dia inteiro de gestão aplicada à <em>VIDA REAL</em> da oficina</h2>
-              <p className={styles.promiseSubtitle}>, para aprender a administrar a estrutura que tu já construiu, aumentar teus resultados e reduzir a dependência da operação em ti.</p>
+              <p className={styles.promiseSubtitle}>para aprender a administrar a estrutura que tu já construiu, aumentar teus resultados e reduzir a dependência da operação em ti.</p>
               <div className={`${layout.eventDate} ${styles.eventDate}`}>
                 <span><Calendar aria-hidden="true" /><time dateTime="2027-01-30">30 de janeiro de 2027</time></span>
                 <span>Blumenau/SC</span>
