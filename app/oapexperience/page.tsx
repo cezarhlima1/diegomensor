@@ -8,6 +8,7 @@ import ScrollOpening from "@/components/oficina-organizada/ScrollOpening";
 import layout from "@/components/oficina-organizada/oficina-organizada.module.css";
 import TicketOffer from "./TicketOffer";
 import EventTicker from "./EventTicker";
+import StageLighting from "./StageLighting";
 import { PageMotion } from "@/components/oficina-organizada/Experience";
 import styles from "./oap.module.css";
 
@@ -110,6 +111,11 @@ export default function OapExperiencePage() {
             </div>
           </ScrollOpening>
         </section>
+        <nav className={styles.sectionNav} aria-label="Explorar o evento">
+          <a href="#programa">Programação</a>
+          <a href="#convidados">Convidados</a>
+          <a href="#ingressos">Ingressos <ArrowRight /></a>
+        </nav>
         <section className={`${layout.section} ${styles.light} ${styles.benefits}`}>
           <div className={layout.heroBenefits} id="conteudo-imersao" data-motion>
             <h2>Durante a imersão tu vai:</h2>
@@ -134,7 +140,7 @@ export default function OapExperiencePage() {
           <div className={layout.container} data-motion><h2>DURANTE A IMERSÃO TU VAI <em>APRENDER:</em></h2></div>
           <div className={layout.lessonGrid}>
             {topics.map(([title, description], index) => (
-              <article key={title} className={`${layout.lesson} ${styles.lesson}`} data-motion>
+              <article key={title} className={`${layout.lesson} ${styles.lesson}`} data-motion data-stage-light>
                 <div className={`${layout.lessonTitle} ${styles.lessonTitle}`}><span>0{index + 1} —</span><h3>{title}</h3></div>
                 <p className={`${layout.lessonDescription} ${styles.lessonDescription}`}><Check aria-hidden="true" />{description}</p>
               </article>
@@ -149,7 +155,7 @@ export default function OapExperiencePage() {
           </div>
         </section>
 
-        <section className={`${layout.section} ${styles.panel}`}>
+        <section id="convidados" className={`${layout.section} ${styles.panel}`}>
           <div className={layout.container} data-motion>
             <p className={styles.attention}><span aria-hidden="true">!</span> ATENÇÃO</p>
             <h2>NÃO É TEORIA. É GESTÃO QUE FUNCIONA DENTRO DE UMA <em>OFICINA DE VERDADE.</em></h2>
@@ -158,11 +164,15 @@ export default function OapExperiencePage() {
           <div className={layout.narrow} data-motion>
             <p className={`${layout.otherOptions} ${styles.callout}`}>Além disso, teremos especialistas convidados e a oportunidade de trocar experiências com outros empresários do setor.</p>
           </div>
-          <div className={styles.guestPhotos} aria-label="Três retratos ilustrativos de especialistas convidados ainda não revelados" role="img" data-motion>
+          <div className={styles.guestPhotos} role="group" aria-label="Especialistas convidados" data-motion>
             {[1, 2, 3].map(guest => (
-              <div className={styles.guestPhoto} key={guest} aria-hidden="true">
-                <div className={styles.guestSilhouette}><span /></div>
-              </div>
+              <details className={styles.guestPhoto} key={guest} name="convidados-oap">
+                <summary className={styles.guestCover} aria-label={`Especialista convidado ${guest}`}>
+                  <span className={styles.guestSilhouette} aria-hidden="true"><span /></span>
+                  <span className={styles.guestToggle} aria-hidden="true" />
+                </summary>
+                <span className={styles.guestCaption}>Nome em breve</span>
+              </details>
             ))}
           </div>
           <div className={layout.action}>
@@ -241,6 +251,7 @@ export default function OapExperiencePage() {
       </main>
       <Footer instagram="oapexperiencie" />
       <PageMotion rootId="oap-experience" />
+      <StageLighting />
     </div>
   );
 }
