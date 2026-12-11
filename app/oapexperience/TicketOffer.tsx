@@ -11,6 +11,44 @@ const firstStarts = Date.parse("2026-12-12T19:00:00-03:00");
 
 type Checkout = Partial<Record<"zeroSingle" | "zeroDouble" | "firstSingle" | "firstDouble", string>>;
 
+const lotLabels = {
+  upcoming: "Abre às 19h",
+  open: "Liberado agora",
+  locked: "Bloqueado",
+  closed: "Encerrado",
+};
+
+function Lot({ title, availability, status, children }: {
+  title: string;
+  availability: string;
+  status: keyof typeof lotLabels;
+  children: ReactNode;
+}) {
+  const locked = status === "locked";
+  return (
+    <article className={styles.lot} data-status={status}>
+      <header className={styles.lotHeader}>
+        <div>
+          <h3>{title}</h3>
+          <p className={styles.availability}>{availability}</p>
+        </div>
+        <span className={styles.lotBadge}>{lotLabels[status]}</span>
+      </header>
+      <div className={styles.lotDetails}>
+        <div className={`${styles.ticketGrid} ${locked ? styles.blurred : ""}`} aria-hidden={locked || undefined}>
+          {children}
+        </div>
+        {locked && (
+          <div className={styles.lockOverlay}>
+            <span className={styles.lockIcon} aria-hidden="true"><Lock /></span>
+            <strong>Disponível na virada de lote</strong>
+          </div>
+        )}
+      </div>
+    </article>
+  );
+}
+
 function Ticket({ seats, price, note, href, active }: {
   seats: 1 | 2;
   price: number;
@@ -21,19 +59,27 @@ function Ticket({ seats, price, note, href, active }: {
   const action = seats === 1 ? "GARANTIR 1 CADEIRA" : "GARANTIR 2 CADEIRAS";
   return (
     <div className={styles.ticket}>
-      <h4>{seats === 1 ? "INGRESSO INDIVIDUAL" : "INGRESSO DUPLO"}<span className={styles.seats}>{seats === 1 ? " — 1 CADEIRA" : " — 2 CADEIRAS"}</span></h4>
-      <strong className={styles.price} aria-label={`${price} reais`}>
-        <span aria-hidden="true">R$</span><b aria-hidden="true">{price}</b><small aria-hidden="true">,00</small>
-      </strong>
-      {note && <p className={styles.ticketNote}>{note}</p>}
-      {active && (href ? (
-        <a className={`${layout.cta} ${styles.button}`} href={href}>{action}<ArrowRight className={layout.ctaArrow} aria-hidden="true" /></a>
-      ) : (
-        <>
-          <button className={`${layout.cta} ${styles.button}`} type="button" disabled>{action}</button>
-          <p className={styles.checkoutStatus}>Link de compra indisponível</p>
-        </>
-      ))}
+      <div className={styles.ticketHeading}>
+        <h4>{seats === 1 ? "Ingresso individual" : "Ingresso duplo"}</h4>
+        <span className={styles.seats}>{seats === 1 ? "1 cadeira" : "2 cadeiras"}</span>
+      </div>
+      <div className={styles.ticketValue}>
+        <span className="sr-only">R$ {price},00</span>
+        <strong className={styles.price} aria-hidden="true"><span>R$</span><b>{price}</b><small>,00</small></strong>
+        {note && <p className={styles.ticketNote}>{note}</p>}
+      </div>
+      {active && (
+        <div className={styles.ticketAction}>
+          {href ? (
+            <a className={`${layout.cta} ${styles.button}`} href={href}>{action}<ArrowRight className={layout.ctaArrow} aria-hidden="true" /></a>
+          ) : (
+            <>
+              <button className={`${layout.cta} ${styles.button}`} type="button" disabled>{action}</button>
+              <p className={styles.checkoutStatus}>Link de compra indisponível</p>
+            </>
+          )}
+        </div>
+      )}
     </div>
   );
 }
@@ -58,39 +104,17 @@ export default function TicketOffer({ initialTime, checkout, children }: { initi
   const lotProgress = zeroOpen ? (now - zeroStarts) / (firstStarts - zeroStarts) : 0;
 
   const zeroLot = (
-    <article className={`${styles.lot} ${beforeFirst ? styles.featuredLot : ""}`}>
-      <header className={styles.lotHeader}>
-        <h3>LOTE ZERO</h3>
-        <span className={styles.lotBadge}>{beforeZero ? "Abre às 19h" : zeroOpen ? "● LIBERADO AGORA" : "Encerrado"}</span>
-      </header>
-      <div className={styles.ticketGrid}>
-        <Ticket seats={1} price={297} note="Economiza R$ 200 em relação ao próximo lote." active={zeroOpen} href={checkout.zeroSingle} />
-        <Ticket seats={2} price={497} note="Vem com teu sócio ou traz alguém da tua equipe." active={zeroOpen} href={checkout.zeroDouble} />
-      </div>
-      <p className={styles.availability}>Disponível de 11/12, às 19h, até 12/12, às 19h.</p>
-    </article>
+    <Lot key="zero" title="Lote Zero" availability="Disponível de 11/12, às 19h, até 12/12, às 19h." status={beforeZero ? "upcoming" : zeroOpen ? "open" : "closed"}>
+      <Ticket seats={1} price={297} note="Economiza R$ 200 em relação ao próximo lote." active={zeroOpen} href={checkout.zeroSingle} />
+      <Ticket seats={2} price={497} note="Vem com teu sócio ou traz alguém da tua equipe." active={zeroOpen} href={checkout.zeroDouble} />
+    </Lot>
   );
 
   const firstLot = (
-    <article className={`${styles.lot} ${firstOpen ? styles.featuredLot : ""}`}>
-      <header className={styles.lotHeader}>
-        <h3>LOTE 01</h3>
-        {firstOpen && <span className={styles.lotBadge}>● LIBERADO AGORA</span>}
-      </header>
-      <div className={styles.lotDetails}>
-        <div className={`${styles.ticketGrid} ${beforeFirst ? styles.blurred : ""}`} aria-hidden={beforeFirst || undefined}>
-          <Ticket seats={1} price={497} active={firstOpen} href={checkout.firstSingle} />
-          <Ticket seats={2} price={597} active={firstOpen} href={checkout.firstDouble} />
-        </div>
-        {beforeFirst && (
-          <div className={styles.lockOverlay}>
-            <span className={styles.lockIcon} aria-hidden="true"><Lock /></span>
-            <strong>BLOQUEADO</strong>
-          </div>
-        )}
-      </div>
-      <p className={styles.availability}>Disponível a partir de 12/12, às 19h.</p>
-    </article>
+    <Lot key="first" title="Lote 01" availability="Disponível a partir de 12/12, às 19h." status={firstOpen ? "open" : "locked"}>
+      <Ticket seats={1} price={497} active={firstOpen} href={checkout.firstSingle} />
+      <Ticket seats={2} price={597} active={firstOpen} href={checkout.firstDouble} />
+    </Lot>
   );
 
   return (

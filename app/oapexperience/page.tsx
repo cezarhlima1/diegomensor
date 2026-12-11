@@ -102,7 +102,8 @@ export default function OapExperiencePage() {
             </>}
           >
             <div id="promessa" className={layout.heroCopy}>
-              <p className={styles.promise}><strong>Um dia inteiro de gestão aplicada à <em>VIDA REAL</em> da oficina, para aprender a administrar a estrutura que tu já construiu, aumentar teus resultados e reduzir a dependência da operação em ti.</strong></p>
+              <h2 className={styles.promise}>Um dia inteiro de gestão aplicada à <em>VIDA REAL</em> da oficina</h2>
+              <p className={styles.promiseSubtitle}>, para aprender a administrar a estrutura que tu já construiu, aumentar teus resultados e reduzir a dependência da operação em ti.</p>
               <div className={`${layout.eventDate} ${styles.eventDate}`}>
                 <span><Calendar aria-hidden="true" /><time dateTime="2027-01-30">30 de janeiro de 2027</time></span>
                 <span>Blumenau/SC</span>
@@ -212,8 +213,7 @@ export default function OapExperiencePage() {
 
         <section id="ingressos" className={`${layout.section} ${styles.light} ${styles.offer}`}>
           <div className={layout.narrow} data-motion>
-            <h2>GARANTE TEU INGRESSO</h2>
-            <p className={styles.offerLead}>Tu já aprendeu a construir uma oficina. Agora precisa aprender a administrar uma empresa.</p>
+            <h2 className={styles.offerLead}>Tu já aprendeu a construir uma oficina. <em>Agora precisa aprender a administrar uma empresa.</em></h2>
             <p className={styles.eyebrow}>OAP EXPERIENCE — SEGUNDA EDIÇÃO</p>
             <div className={`${layout.eventDate} ${styles.eventDate}`}>
               <span><Calendar aria-hidden="true" />30 de janeiro de 2027</span><span>Blumenau/SC</span>

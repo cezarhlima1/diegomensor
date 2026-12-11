@@ -131,14 +131,21 @@
 }
 .brand span::after { transform: scaleX(-1); }
 .theme .eyebrow { margin: 0 auto 10px; color: var(--cyan); font-size: .72rem; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; }
-.theme .promise {
-  max-width: 880px;
-  margin: 0 auto 26px;
+.theme .hero .promise {
+  max-width: 930px;
+  margin: 0 auto 16px;
   color: #f4faff;
   font-family: var(--font-archivo), sans-serif;
-  font-size: clamp(1.4rem, 3.35vw, 2.65rem);
-  line-height: 1.21;
-  letter-spacing: -.025em;
+  font-size: clamp(2rem, 5.5vw, 4.5rem);
+  line-height: 1.06;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+.theme .hero .promiseSubtitle {
+  max-width: 680px;
+  margin: 0 auto 26px;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  line-height: 1.55;
   text-wrap: balance;
 }
 .theme .eventDate { color: #f4faff; flex-wrap: wrap; }
@@ -267,7 +274,12 @@
 .theme .light .button:disabled { background: #e4edf3; border-color: #c2d4df; color: #334f68; }
 .theme .offer { text-align: center; }
 .theme .offer h2 { margin-bottom: 14px; }
-.theme .offerLead { max-width: 42ch; margin: 0 auto 18px; font-size: clamp(1rem, 2vw, 1.2rem); text-wrap: balance; }
+.theme .offer .offerLead {
+  max-width: 24ch;
+  margin: 0 auto 22px;
+  font-size: clamp(1.75rem, 4.4vw, 2.85rem);
+  text-wrap: balance;
+}
 .theme .offer .eventDate { color: var(--light-ink); }
 .theme .light .checklist svg { color: var(--light-blue); background: #e0f4ff; border-color: var(--light-border); }
 .theme .benefits { padding-block: clamp(50px, 7vw, 84px); }
@@ -443,73 +455,149 @@
 .countdown b { font-family: var(--font-archivo),sans-serif; font-size: clamp(1.35rem, 3.3vw, 2.3rem); line-height: 1; }
 .countdown small { margin-top: 4px; color: #ffe5e9; font-size: .62rem; font-weight: 850; letter-spacing: .08em; }
 .lots {
-  width: min(calc(100% - 40px), 930px);
+  width: min(calc(100% - 36px), 990px);
   display: grid;
-  gap: 20px;
+  gap: 24px;
   margin: 0 auto;
   scroll-margin-top: 82px;
 }
 .lot {
+  --lot-paper: #eaf4fb;
   overflow: hidden;
-  padding: clamp(15px, 3vw, 30px);
-  border: 1px solid var(--light-border);
-  border-radius: 14px;
-  background: #f4f9fc;
+  border: 1px solid #a8c9dc;
+  border-radius: 17px;
+  background: var(--lot-paper);
   color: var(--light-ink);
 }
-.featuredLot {
-  border-color: #6cbadd;
-  box-shadow: 0 10px 26px #123f6610;
+.lot[data-status="open"],.lot[data-status="upcoming"] {
+  border-color: #64badb;
+  box-shadow: 0 16px 36px #194c7423;
 }
-.lotHeader { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; text-align: left; margin-bottom: 18px; }
-.lotHeader h3 { font-size: clamp(1.3rem,4vw,2rem); line-height: 1.1; text-transform: uppercase; font-weight: 900; }
-.theme .availability { margin-top: 12px; font-size: .875rem; font-weight: 700; }
-.theme .featuredLot .availability { color: #345c7b; }
-.lotBadge {
-  border: 1px solid #67ccef82;
-  border-radius: 30px;
-  padding: .35rem .65rem;
-  background: #0e4563;
-  color: #d5f8ff;
-  font-size: .7rem;
-  font-weight: 900;
+.lotHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  padding: clamp(17px, 3.2vw, 29px);
+  border-bottom: 1px solid #7dc5df;
+  background:
+    radial-gradient(ellipse at 91% 0%,#296d92 0%,transparent 53%),
+    linear-gradient(110deg,#0c2841,#143c5d);
+  text-align: left;
+}
+.theme .light .lotHeader h3 {
+  color: #f3fcff;
+  font-size: clamp(1.45rem,4.2vw,2.45rem);
+  line-height: 1;
+  letter-spacing: -.025em;
   text-transform: uppercase;
-  letter-spacing: .08em;
+  font-weight: 900;
 }
-.featuredLot .lotBadge { background: #c8f2ff; color: #064264; }
-.ticketGrid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.theme .light .availability {
+  margin-top: 6px;
+  color: #cee6f4;
+  font-size: .85rem;
+  font-weight: 650;
+}
+.lotBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  flex: none;
+  padding: .42rem .75rem;
+  border: 1px solid #9acbe776;
+  border-radius: 999px;
+  background: #102d46;
+  color: #e6f8ff;
+  font-size: .7rem;
+  font-weight: 850;
+  letter-spacing: .065em;
+  text-transform: uppercase;
+}
+.lot[data-status="open"] .lotBadge { background: #adf1fc; border-color: #bbf0f8; color: #093b57; }
+.lot[data-status="open"] .lotBadge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #136a8f; }
+.lotDetails { position: relative; padding: clamp(10px, 2.5vw, 22px); }
+.ticketGrid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(9px, 2.5vw, 18px); }
 .ticket {
+  position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  padding: clamp(15px,3vw,26px);
-  border: 1px solid var(--light-border);
-  border-radius: 10px;
-  background: #fafdff;
+  min-width: 0;
+  border: 1px solid #b9d5e6;
+  border-radius: 12px;
+  background: linear-gradient(155deg,#f2fbff 0%,#fff 48%);
 }
-.featuredLot .ticket { border-color: #a2cade; }
-.ticket h4 { font-family: var(--font-archivo),sans-serif; font-size: clamp(.95rem,2.1vw,1.2rem); font-weight: 900; text-transform: uppercase; }
-.theme .seats { display: block; color: #205989; margin-top: 3px; font-size: .7rem; font-weight: 900; text-transform: uppercase; letter-spacing: .12em; }
+.ticketHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  padding: clamp(12px, 2.45vw, 22px) clamp(12px, 2.8vw, 25px) 0;
+  text-align: left;
+}
+.ticketHeading h4 {
+  font-family: var(--font-archivo),sans-serif;
+  font-size: clamp(.98rem,2.1vw,1.3rem);
+  font-weight: 900;
+  line-height: 1.16;
+}
+.seats {
+  flex: none;
+  padding: .27rem .57rem;
+  border: 1px solid #b7ddeb;
+  border-radius: 5px;
+  background: #e6f6fd;
+  color: #145776;
+  font-size: .71rem;
+  font-weight: 850;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.ticketValue { display: grid; justify-items: start; gap: 5px; padding: 13px clamp(12px, 2.8vw, 25px) clamp(15px, 2.5vw, 23px); text-align: left; }
 .theme .price {
   display: inline-flex;
   align-items: baseline;
-  gap: .08em;
-  color: #104c7a;
+  gap: .07em;
+  color: #103f65;
   font-family: var(--font-archivo),sans-serif;
-  font-size: clamp(3.1rem, 8.4vw, 6.6rem);
+  font-size: clamp(3.25rem, 8vw, 6rem);
+  font-variant-numeric: tabular-nums;
   font-weight: 900;
-  line-height: 1;
-  letter-spacing: -.075em;
-  margin: .1em 0 .12em;
+  line-height: .94;
+  letter-spacing: -.07em;
 }
-.price > span,.price > small { font-size: .34em; letter-spacing: -.03em; }
-.theme .ticketNote { margin: 0 auto 13px; max-width: 30ch; font-size: .83rem; font-weight: 700; }
-.theme .featuredLot .ticketNote { color: #315a78; }
-.ticket .button { margin-top: auto; width: 100%; }
-.theme .checkoutStatus { font-size: .78rem; margin-top: .4rem; }
-.theme .featuredLot .checkoutStatus { color: #395e7a; }
-.lotDetails { position: relative; }
-.blurred { filter: blur(7px); opacity: .5; pointer-events: none; user-select: none; }
+.price > span,.price > small { font-size: .36em; letter-spacing: -.03em; }
+.theme .light .ticketNote { color: #345971; font-size: .85rem; font-weight: 700; }
+.ticketAction {
+  position: relative;
+  margin-top: auto;
+  padding: clamp(13px, 2.3vw, 20px) clamp(12px, 2.8vw, 25px);
+  border-top: 1px dashed #accddd;
+}
+.ticketAction::before,.ticketAction::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  width: 13px;
+  height: 13px;
+  border: 1px solid #b9d5e6;
+  border-radius: 50%;
+  background: var(--lot-paper);
+  pointer-events: none;
+}
+.ticketAction::before { left: -8px; clip-path: inset(0 0 0 7px); }
+.ticketAction::after { right: -8px; clip-path: inset(0 7px 0 0); }
+.theme .light .ticket .button { width: 100%; min-height: 56px; font-size: .86rem; }
+.theme .light .ticket .button:not(:disabled) {
+  background: linear-gradient(110deg,#123e66,#135985);
+  border-color: #13628e;
+  box-shadow: 0 7px 18px #19507824;
+}
+.theme .light .ticket .button:not(:disabled):hover { background: #176792; }
+.theme .light .checkoutStatus { color: #395e7a; font-size: .78rem; margin-top: .38rem; }
+.blurred { filter: blur(6px); opacity: .48; pointer-events: none; user-select: none; }
 .lockOverlay {
   position: absolute;
   inset: 0;
@@ -517,14 +605,13 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 5px;
-  z-index: 1;
-  border-radius: 12px;
-  background: #d9eaf3b8;
-  color: #103754;
+  gap: 7px;
+  padding-inline: 18px;
+  background: #e2f3fd84;
+  color: #0f3f61;
 }
-.lockOverlay strong { color: #103754; font-size: clamp(1rem,2vw,1.28rem); }
-.lockIcon { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 2px; border: 1px solid #a2cbdf; border-radius: 50%; background: #ebf7fc; color: #104e77; }
+.lockOverlay strong { font-size: clamp(.9rem,2vw,1.17rem); }
+.lockIcon { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid #93c1db; border-radius: 50%; background: #effbff; color: #104e77; }
 .lockIcon svg { width: 22px; height: 22px; }
 @media (max-width: 767px) {
   .artworkMark { inset-block-start: 19%; font-size: clamp(102px,30vw,232px); }
@@ -533,8 +620,7 @@
   .countdownInner { flex-direction: column; gap: 12px; text-align: center; }
   .theme .inclusions .checklist { grid-template-columns: minmax(0,1fr); }
   .ticketGrid:not(.blurred) { grid-template-columns: minmax(0,1fr); }
-  .blurred .ticket { padding-inline: 6px; }
-  .blurred .price { font-size: 2.5rem; }
+  .blurred .price { font-size: clamp(1.9rem, 8vw, 2.8rem); }
 }
 @media (prefers-reduced-motion: reduce) {
   .portrait { transform: translateX(-50%); }
@@ -591,7 +677,7 @@
 }
 @media (hover: hover) {
   .tickerWindow:hover .tickerTrack { animation-play-state: paused; }
-  .theme .lesson:hover,.theme .featuredLot .ticket:hover { border-color: #5db5da; box-shadow: 0 6px 22px #123f6610; }
+  .theme .lesson:hover,.theme .lot[data-status="open"] .ticket:hover { border-color: #5db5da; box-shadow: 0 6px 22px #123f6610; }
   .theme .lesson:hover::before { opacity: 1; }
   .guestPhoto:hover { box-shadow: 0 12px 32px #68d8f450; }
 }
