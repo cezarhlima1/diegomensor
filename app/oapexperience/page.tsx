@@ -7,6 +7,8 @@ import DestraveFaq from "@/components/destrave/DestraveFaq";
 import ScrollOpening from "@/components/oficina-organizada/ScrollOpening";
 import layout from "@/components/oficina-organizada/oficina-organizada.module.css";
 import TicketOffer from "./TicketOffer";
+import EventTicker from "./EventTicker";
+import { PageMotion } from "@/components/oficina-organizada/Experience";
 import styles from "./oap.module.css";
 
 export const dynamic = "force-dynamic";
@@ -70,40 +72,42 @@ function Checklist({ items }: { items: string[] }) {
 
 export default function OapExperiencePage() {
   return (
-    <div className={`destrave-theme ${layout.page} ${styles.theme}`}>
+    <div id="oap-experience" className={`destrave-theme ${layout.page} ${styles.theme}`}>
       <FacebookPixel />
       <main>
         <section className={`${layout.hero} ${styles.hero}`}>
           <ScrollOpening
             artwork={
               <div className={styles.artwork}>
-                <span className={styles.artworkEdition}>Segunda <b>edição</b></span>
+                <span className={styles.artworkEdition} aria-hidden="true">SEGUNDA <b>EDIÇÃO</b></span>
                 <span className={styles.artworkMark} aria-hidden="true">OAP</span>
                 <Image className={styles.portrait} src="/oapexperience/diego-palco.webp" width={850} height={1231} sizes="(max-width: 767px) 46vw, 400px" priority alt="Diego Mensor no palco" />
               </div>
             }
-            brand={<p className={styles.brand}>OAP Experience <span>Segunda edição</span></p>}
+            brand={<>
+              <p className={styles.eyebrow}>VAGAS LIMITADAS • EVENTO PRESENCIAL</p>
+              <h1 className={styles.brand}>OAP EXPERIENCE <span>SEGUNDA EDIÇÃO</span></h1>
+            </>}
           >
             <div id="promessa" className={layout.heroCopy}>
-              <p className={styles.eyebrow}>Vagas limitadas • Evento presencial</p>
-              <h1>Um dia inteiro de gestão aplicada à <em>vida real da oficina</em></h1>
-              <p className={styles.promise}>Para aprender a administrar a estrutura que tu já construiu, aumentar teus resultados e reduzir a dependência da operação em ti.</p>
+              <p className={styles.promise}><strong>Um dia inteiro de gestão aplicada à <em>VIDA REAL</em> da oficina, para aprender a administrar a estrutura que tu já construiu, aumentar teus resultados e reduzir a dependência da operação em ti.</strong></p>
               <div className={`${layout.eventDate} ${styles.eventDate}`}>
                 <span><Calendar aria-hidden="true" /><time dateTime="2027-01-30">30 de janeiro de 2027</time></span>
                 <span>Blumenau/SC</span>
               </div>
-              <p className={`${layout.eventFormat} ${styles.eventFormat}`}>Sábado • 100% presencial</p>
+              <p className={`${layout.eventFormat} ${styles.eventFormat}`}>SÁBADO • 100% PRESENCIAL</p>
             </div>
           </ScrollOpening>
-          <div className={layout.heroBenefits} id="conteudo-imersao">
+          <div className={layout.heroBenefits} id="conteudo-imersao" data-motion>
             <h2>Durante a imersão tu vai:</h2>
             <Checklist items={benefits} />
             <BuyLink>QUERO GARANTIR MEU INGRESSO</BuyLink>
           </div>
         </section>
+        <EventTicker />
 
         <section className={`${layout.section} ${styles.dark}`}>
-          <div className={layout.narrow}>
+          <div className={layout.narrow} data-motion>
             <h2>TUA OFICINA FUNCIONA <em>ASSIM?</em></h2>
             <ul className={`${layout.problemList} ${styles.problems}`}>
               {problems.map(item => <li key={item}><span aria-hidden="true">×</span><strong>{item}</strong></li>)}
@@ -114,11 +118,11 @@ export default function OapExperiencePage() {
         </section>
 
         <section id="programa" className={`${layout.section} ${styles.panel}`}>
-          <div className={layout.container}><h2>DURANTE A IMERSÃO TU VAI <em>APRENDER:</em></h2></div>
+          <div className={layout.container} data-motion><h2>DURANTE A IMERSÃO TU VAI <em>APRENDER:</em></h2></div>
           <div className={layout.lessonGrid}>
             {topics.map(([title, description], index) => (
-              <article key={title} className={`${layout.lesson} ${styles.lesson}`}>
-                <div className={`${layout.lessonTitle} ${styles.lessonTitle}`}><span aria-hidden="true">0{index + 1}</span><h3>{title}</h3></div>
+              <article key={title} className={`${layout.lesson} ${styles.lesson}`} data-motion>
+                <div className={`${layout.lessonTitle} ${styles.lessonTitle}`}><span>0{index + 1} —</span><h3>{title}</h3></div>
                 <p className={`${layout.lessonDescription} ${styles.lessonDescription}`}><Check aria-hidden="true" />{description}</p>
               </article>
             ))}
@@ -127,33 +131,32 @@ export default function OapExperiencePage() {
         </section>
 
         <section className={`${layout.section} ${styles.dark}`}>
-          <div className={layout.narrow}>
-            <h2>Olha o que aconteceu na <em>primeira edição do OAP Experience</em></h2>
-            <p className={`${layout.practiceIntro} ${styles.copy}`}>Vídeo, fotos e depoimentos da primeira edição serão publicados aqui.</p>
+          <div className={layout.narrow} data-motion>
+            <h2>Olha o que aconteceu na <em>primeira edição do OAP EXPERIENCE:</em></h2>
           </div>
         </section>
 
         <section className={`${layout.section} ${styles.panel}`}>
-          <div className={layout.container}>
-            <p className={`${layout.attention} ${styles.attention}`}>🚨 Atenção</p>
+          <div className={layout.container} data-motion>
+            <p className={`${layout.attention} ${styles.attention}`}><span aria-hidden="true">🚨</span> ATENÇÃO</p>
             <h2>NÃO É TEORIA. É GESTÃO QUE FUNCIONA DENTRO DE UMA <em>OFICINA DE VERDADE.</em></h2>
             <p className={`${layout.practiceIntro} ${styles.copy}`}>Durante um dia inteiro, vou compartilhar contigo conhecimentos de gestão que fazem sentido na rotina da oficina.</p>
           </div>
-          <div className={layout.narrow}>
+          <div className={layout.narrow} data-motion>
             <p className={`${layout.otherOptions} ${styles.callout}`}>Além disso, teremos especialistas convidados e a oportunidade de trocar experiências com outros empresários do setor.</p>
             <BuyLink>QUERO VIVER ESSA EXPERIÊNCIA</BuyLink>
           </div>
         </section>
 
         <section className={`${layout.section} ${layout.audience} ${styles.dark}`}>
-          <div className={layout.narrow}>
+          <div className={layout.narrow} data-motion>
             <h2>ESSA IMERSÃO É PARA <em>TI QUE:</em></h2>
             <Checklist items={audience} />
           </div>
         </section>
 
         <section className={`${layout.section} ${styles.panel}`}>
-          <div className={layout.author}>
+          <div className={layout.author} data-motion>
             <div className={`${layout.authorPhoto} ${styles.authorPhoto}`}>
               <Image src="/diego.jpeg" width={800} height={800} sizes="(max-width: 767px) 100vw, 520px" alt="Diego Mensor" />
             </div>
@@ -168,43 +171,44 @@ export default function OapExperiencePage() {
         </section>
 
         <section className={`${layout.section} ${layout.year} ${styles.year}`}>
-          <div className={layout.container}>
+          <div className={layout.container} data-motion>
             <h2><em>2027</em> NÃO É ANO PRA AMADOR.</h2>
             <p className={`${layout.yearQuestion} ${styles.copy}`}>Tu já aprendeu a construir uma oficina. Agora precisa aprender a administrar uma empresa.</p>
           </div>
         </section>
 
         <section id="ingressos" className={`${layout.section} ${styles.offer}`}>
-          <div className={layout.narrow}>
+          <div className={layout.narrow} data-motion>
             <h2>GARANTE TEU INGRESSO</h2>
-            <p className={styles.eyebrow}>OAP Experience — Segunda edição</p>
+            <p className={styles.eyebrow}>OAP EXPERIENCE — SEGUNDA EDIÇÃO</p>
             <div className={`${layout.eventDate} ${styles.eventDate}`}>
               <span><Calendar aria-hidden="true" />30 de janeiro de 2027</span><span>Blumenau/SC</span>
             </div>
-            <p className={`${layout.eventFormat} ${styles.eventFormat}`}>100% presencial</p>
+            <p className={`${layout.eventFormat} ${styles.eventFormat}`}>100% PRESENCIAL</p>
           </div>
           <TicketOffer initialTime={Date.now()} checkout={{
             zeroSingle: process.env.OAP_CHECKOUT_ZERO_INDIVIDUAL,
             zeroDouble: process.env.OAP_CHECKOUT_ZERO_DUPLO,
             firstSingle: process.env.OAP_CHECKOUT_LOTE_01_INDIVIDUAL,
             firstDouble: process.env.OAP_CHECKOUT_LOTE_01_DUPLO,
-          }} />
-          <div className={`${layout.narrow} ${styles.inclusions}`}>
-            <h3>O que está incluso no teu ingresso?</h3>
-            <Checklist items={["Um dia inteiro de imersão presencial.", "Conteúdo de gestão aplicado à oficina.", "Especialistas convidados.", "Networking com donos de oficina."]} />
-          </div>
+          }}>
+            <div className={`${layout.narrow} ${styles.inclusions}`}>
+              <h3>O QUE ESTÁ INCLUSO NO TEU INGRESSO?</h3>
+              <Checklist items={["Um dia inteiro de imersão presencial.", "Conteúdo de gestão aplicado à oficina.", "Especialistas convidados.", "Networking com donos de oficina."]} />
+            </div>
+          </TicketOffer>
         </section>
 
         <div className={`${layout.faq} ${styles.faq}`}>
-          <DestraveFaq items={[
+          <DestraveFaq heading="PERGUNTAS FREQUENTES" items={[
             ...faqs.map(([q, a]) => ({ q, a })),
             { q: "Como entro em contato com a equipe?", a: "Escreve para mensortreinamentos@gmail.com." },
           ]} />
         </div>
 
         <section className={`${layout.section} ${layout.final} ${styles.dark}`}>
-          <div className={layout.container}>
-            <p className={styles.eyebrow}>OAP Experience — Segunda edição</p>
+          <div className={layout.container} data-motion>
+            <p className={styles.eyebrow}>OAP EXPERIENCE — SEGUNDA EDIÇÃO</p>
             <h2>TUA OFICINA CRESCEU. AGORA É A TUA VEZ DE <em>EVOLUIR COMO EMPRESÁRIO.</em></h2>
             <p className={styles.finalDate}>30.01.2027 | BLUMENAU/SC</p>
             <BuyLink>QUERO PARTICIPAR</BuyLink>
@@ -212,6 +216,7 @@ export default function OapExperiencePage() {
         </section>
       </main>
       <Footer instagram="oapexperiencie" />
+      <PageMotion rootId="oap-experience" />
     </div>
   );
 }

@@ -38,16 +38,16 @@ export function LotCountdown({ initialTime, initialTracking = {}, variant = "ban
   </div>;
 }
 
-export function PageMotion() {
+export function PageMotion({ rootId }: { rootId?: string } = {}) {
   useEffect(() => {
-    const root = document.querySelector<HTMLElement>("[data-oficina-page]");
+    const root = rootId ? document.getElementById(rootId) : document.querySelector<HTMLElement>("[data-oficina-page]");
     root?.querySelectorAll(".reveal").forEach(element => element.classList.add("in"));
-    if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!root || !("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const observer = new IntersectionObserver(entries => entries.forEach(entry => {
       if (entry.isIntersecting) { entry.target.classList.add(styles.inView); observer.unobserve(entry.target); }
     }), {threshold:0.12});
     root.querySelectorAll("[data-motion]").forEach(element => observer.observe(element));
     return () => observer.disconnect();
-  }, []);
+  }, [rootId]);
   return null;
 }

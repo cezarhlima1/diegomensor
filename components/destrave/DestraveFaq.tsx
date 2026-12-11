@@ -3,17 +3,19 @@
 import { useState } from "react";
 import { destraveFaqs } from "./copy";
 
-export default function DestraveFaq({ scheduleAnswer, items = destraveFaqs }: { scheduleAnswer?: string; items?: { q: string; a: string }[] }) {
+export default function DestraveFaq({ heading, scheduleAnswer, items = destraveFaqs }: { heading?: string; scheduleAnswer?: string; items?: { q: string; a: string }[] }) {
   const [open, setOpen] = useState<number | null>(null);
 
   return (
     <section className="py-[72px] md:py-24">
       <div className="wrap max-w-[820px]">
         <div className="text-center">
-          <span className="tag">Perguntas frequentes</span>
-          <h2 className="section-title mt-[18px] mx-auto">
-            Ficou alguma <span className="text-dest-accent">dúvida?</span>
-          </h2>
+          {heading ? <h2 className="section-title mx-auto">{heading}</h2> : <>
+            <span className="tag">Perguntas frequentes</span>
+            <h2 className="section-title mt-[18px] mx-auto">
+              Ficou alguma <span className="text-dest-accent">dúvida?</span>
+            </h2>
+          </>}
         </div>
 
         <div className="grid gap-3 mt-10">
