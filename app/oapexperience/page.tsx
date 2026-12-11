@@ -68,8 +68,19 @@ export default function OapExperiencePage() {
   return (
     <div className={styles.page}>
       <FacebookPixel />
+      <header className={styles.masthead}>
+        <a className={styles.brand} href="#inicio">OAP <span>Experience</span></a>
+        <nav aria-label="Navegação do evento">
+          <a className={styles.navProgram} href="#programa">Programação</a>
+          <a className={styles.navTicket} href="#ingressos">Ingressos <span aria-hidden="true">↗</span></a>
+        </nav>
+      </header>
       <main>
-        <section className={styles.hero}>
+        <section id="inicio" className={styles.hero}>
+          <div className={styles.stage}>
+            <Image className={styles.stagePortrait} src="/diego.jpeg" width={800} height={800} sizes="(max-width: 760px) 100vw, 65vw" priority alt="Diego Mensor, anfitrião do OAP Experience" />
+            <div className={styles.stageCaption}>Diego Mensor <span>•</span> Anfitrião</div>
+          </div>
           <div className={styles.heroCopy}>
             <p className={styles.eyebrow}>Vagas limitadas • Evento presencial</p>
             <h1 className={styles.wordmark}><strong>OAP</strong><span>Experience</span></h1>
@@ -78,7 +89,6 @@ export default function OapExperiencePage() {
             <p className={styles.date}><strong>30 de janeiro de 2027</strong><span>Blumenau/SC</span><small>Sábado • 100% presencial</small></p>
             <BuyLink>QUERO GARANTIR MEU INGRESSO</BuyLink>
           </div>
-          <Image className={styles.poster} src="/oapexperience/cartaz.png" width={1080} height={1350} sizes="(max-width: 760px) 100vw, 520px" priority alt="Diego Mensor no cartaz da segunda edição do OAP Experience" />
         </section>
 
         <section className={`${styles.section} ${styles.blueSection}`}>
@@ -97,7 +107,7 @@ export default function OapExperiencePage() {
           </div>
         </section>
 
-        <section className={`${styles.section} ${styles.blueSection}`}>
+        <section id="programa" className={`${styles.section} ${styles.blueSection}`}>
           <div className={styles.container}>
             <h2>Durante a imersão tu vai aprender</h2>
             <ol className={styles.topics}>
@@ -118,15 +128,16 @@ export default function OapExperiencePage() {
         </section>
 
         <section className={`${styles.section} ${styles.blueSection}`}>
-          <div className={`${styles.container} ${styles.split}`}>
-            <div>
+          <div className={`${styles.container} ${styles.keynote}`}>
+            <div className={styles.keynoteTitle}>
               <p className={styles.eyebrow}>🚨 Atenção</p>
-              <h2>Não é teoria. É gestão que funciona dentro de uma oficina de verdade.</h2>
+              <h2>Não é teoria. É gestão que funciona dentro de uma <em>oficina de verdade.</em></h2>
+            </div>
+            <div>
               <p>Durante um dia inteiro, vou compartilhar contigo conhecimentos de gestão que fazem sentido na rotina da oficina.</p>
               <p>Além disso, teremos especialistas convidados e a oportunidade de trocar experiências com outros empresários do setor.</p>
               <BuyLink>QUERO VIVER ESSA EXPERIÊNCIA</BuyLink>
             </div>
-            <Image className={styles.media} src="/oapexperience/gestao-na-pratica.png" width={1080} height={1350} sizes="(max-width: 760px) 100vw, 440px" alt="É um dia pra olhar pra tua empresa e entender como colocar a gestão em prática." />
           </div>
         </section>
 
