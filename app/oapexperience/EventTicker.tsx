@@ -3,18 +3,19 @@
 import { useState } from "react";
 import styles from "./oap.module.css";
 
-const details = ["OAP EXPERIENCE", "SEGUNDA EDIÇÃO", "30 DE JANEIRO DE 2027", "BLUMENAU/SC", "100% PRESENCIAL"];
+const message = "OAP EXPERIENCIA 2027";
 
 export default function EventTicker() {
   const [paused, setPaused] = useState(false);
 
   return (
     <div className={styles.ticker} data-paused={paused}>
-      <div className={styles.tickerWindow}>
+      <span className="sr-only">{message}</span>
+      <div className={styles.tickerWindow} aria-hidden="true">
         <div className={styles.tickerTrack}>
           {[false, true].map(duplicate => (
             <div key={String(duplicate)} className={styles.tickerGroup} aria-hidden={duplicate || undefined}>
-              {details.map(detail => <span key={detail}>{detail}</span>)}
+              {[1, 2, 3, 4].map(repeat => <span key={repeat}>{message}</span>)}
             </div>
           ))}
         </div>

@@ -63,13 +63,17 @@ const inclusions = [
 const managementAction = "Quero gestão pra minha oficina em 2027";
 
 const faqs = [
-  ["O evento é presencial?", "Sim. O OAP Experience é 100% presencial, no sábado, 30 de janeiro de 2027."],
-  ["Qual é o local do evento?", "O evento será em Blumenau/SC. O endereço será informado pela organização."],
-  ["Qual será o horário?", "A imersão ocupa um dia inteiro. Os horários serão divulgados pela organização."],
-  ["Preciso ser aluno do OAP?", "Consulta a equipe para confirmar os requisitos de participação."],
-  ["Posso levar meu sócio?", "Sim. O ingresso duplo dá direito a duas cadeiras."],
-  ["O ingresso inclui alimentação?", "Consulta a equipe para confirmar as informações sobre alimentação."],
-  ["Como recebo meu ingresso?", "Consulta a equipe para confirmar como será feita a entrega do ingresso."],
+  { q: "O evento é presencial?", a: "Sim. O OAP Experience é 100% presencial e acontece no sábado, 30 de janeiro de 2027." },
+  { q: "Qual é o local do evento?", a: "O evento será em Blumenau, Santa Catarina. A equipe vai confirmar o endereço completo até 30 de dezembro de 2026." },
+  { q: "Qual será o horário?", a: "A imersão vai das 8h30 às 18h30." },
+  { q: "Preciso ser aluno do OAP?", a: "Não. Se tu é dono de oficina e quer organizar a gestão da tua empresa em 2027, pode participar." },
+  { q: "Posso levar meu sócio?", a: "Sim, e a gente recomenda. O ingresso duplo dá direito a duas cadeiras e custa menos do que comprar dois ingressos individuais. Tu pode trazer teu sócio ou alguém da equipe que vai ajudar a aplicar o que vocês aprenderem na oficina." },
+  { q: "O ingresso inclui alimentação?", a: "A alimentação é por tua conta. Mais perto do evento, a equipe vai enviar um guia com o endereço completo, indicações de onde comer e sugestões de hospedagem pra tu poder se organizar." },
+  { q: "Como recebo meu ingresso?", a: "Tu recebe o ingresso no e-mail informado na compra. Se comprar dois ingressos ou mais, pode cadastrar o nome de cada participante no ingresso correspondente." },
+  {
+    q: "Como entro em contato com a equipe?",
+    a: <>Fala com a equipe pelo <a className={styles.faqLink} href="https://wa.me/554797858032">WhatsApp +55 47 9785-8032</a>.</>,
+  },
 ];
 
 function BuyLink({ children }: { children: string }) {
@@ -112,11 +116,7 @@ export default function OapExperiencePage() {
             </div>
           </ScrollOpening>
         </section>
-        <nav className={styles.sectionNav} aria-label="Explorar o evento">
-          <a href="#programa">Programação</a>
-          <a href="#convidados">Convidados</a>
-          <a href="#ingressos">Ingressos <ArrowRight /></a>
-        </nav>
+        <EventTicker />
         <section className={`${layout.section} ${styles.light} ${styles.benefits}`}>
           <div className={layout.heroBenefits} id="conteudo-imersao" data-motion>
             <h2>Durante a imersão tu vai:</h2>
@@ -124,7 +124,6 @@ export default function OapExperiencePage() {
             <BuyLink>QUERO GARANTIR MEU INGRESSO</BuyLink>
           </div>
         </section>
-        <EventTicker />
 
         <section className={`${layout.section} ${styles.dark}`}>
           <div className={layout.narrow} data-motion>
@@ -234,10 +233,7 @@ export default function OapExperiencePage() {
         </section>
 
         <div className={`${layout.faq} ${styles.faq}`}>
-          <DestraveFaq heading="PERGUNTAS FREQUENTES" items={[
-            ...faqs.map(([q, a]) => ({ q, a })),
-            { q: "Como entro em contato com a equipe?", a: "Escreve para mensortreinamentos@gmail.com." },
-          ]} />
+          <DestraveFaq heading="PERGUNTAS FREQUENTES" items={faqs} />
         </div>
 
         <section className={`${layout.section} ${layout.final} ${styles.dark}`}>

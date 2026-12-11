@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { destraveFaqs } from "./copy";
 
-export default function DestraveFaq({ heading, scheduleAnswer, items = destraveFaqs }: { heading?: string; scheduleAnswer?: string; items?: { q: string; a: string }[] }) {
+export default function DestraveFaq({ heading, scheduleAnswer, items = destraveFaqs }: { heading?: string; scheduleAnswer?: string; items?: { q: string; a: ReactNode }[] }) {
   const [open, setOpen] = useState<number | null>(null);
 
   return (
@@ -38,6 +38,7 @@ export default function DestraveFaq({ heading, scheduleAnswer, items = destraveF
                   id={`destrave-faq-answer-${i}`}
                   className="faq-answer"
                   aria-hidden={!isOpen}
+                  inert={!isOpen}
                 >
                   <div className="overflow-hidden">
                     <p className="px-[22px] pb-[22px] text-muted text-[15.5px]">{answer}</p>

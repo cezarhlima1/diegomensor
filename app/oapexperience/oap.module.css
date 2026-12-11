@@ -151,32 +151,6 @@
 .theme .eventDate { color: #f4faff; flex-wrap: wrap; }
 .theme .eventDate svg,.theme .lessonDescription svg { color: var(--cyan); }
 .theme .eventFormat { color: var(--muted); text-transform: uppercase; }
-.sectionNav {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: clamp(.45rem, 2vw, 1rem);
-  padding: 16px 12px;
-  border-block: 1px solid #7eeaf438;
-  background: linear-gradient(105deg,#0e2944,#174366,#102b48);
-}
-.sectionNav a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: .45rem;
-  min-height: 44px;
-  padding: .35rem clamp(.55rem,2vw,1.05rem);
-  border: 1px solid #a9eafa54;
-  border-radius: 5px;
-  background: #0d2a46;
-  color: var(--ice);
-  font-size: .85rem;
-  font-weight: 800;
-}
-.sectionNav a:hover,.sectionNav a:focus-visible { background: #215678; border-color: var(--cyan); }
-.sectionNav svg { width: 14px; height: 14px; color: var(--cyan); }
-
 .theme .checklist li,.theme .problems li { color: #e0edf7; border-color: var(--line); }
 .theme .checklist svg,.theme .problems li > span {
   color: var(--cyan);
@@ -407,6 +381,7 @@
 .theme .faq :global(.faq-item) { background: var(--surface); border-color: var(--line); }
 .theme .faq :global(.faq-ic) { background: #79ddeb12; border-color: var(--line); }
 .theme .faq :global(.faq-answer) p { color: var(--muted); }
+.theme .faqLink { color: var(--cyan); font-weight: 800; text-decoration: underline; text-underline-offset: .18em; }
 .theme .finalDate { margin: 0 auto 20px; font-size: .82rem; letter-spacing: .12em; font-weight: 800; }
 
 .theme .urgency {
@@ -469,7 +444,7 @@
   background: var(--lot-paper);
   color: var(--light-ink);
 }
-.lot[data-status="open"],.lot[data-status="upcoming"] {
+.lot[data-status="open"] {
   border-color: #64badb;
   box-shadow: 0 16px 36px #194c7423;
 }
@@ -639,8 +614,8 @@
   align-items: stretch;
   min-height: 55px;
   border-block: 1px solid #65e0fa50;
-  background: linear-gradient(100deg,#0c2238,#153f60,#0c2238);
-  color: #dcf9ff;
+  background: #135785;
+  color: #fff;
   box-shadow: 0 0 35px #22b6f02c;
 }
 .tickerWindow { display: flex; align-items: center; min-width: 0; flex: 1; overflow: hidden; }
@@ -672,6 +647,7 @@
   .tickerTrack,.tickerGroup { width: 100%; }
   .tickerGroup { min-width: 0; flex-wrap: wrap; justify-content: center; column-gap: 1.25rem; row-gap: 0; padding-block: .4rem; }
   .tickerGroup span { gap: .5rem; padding-block: .25rem; }
+  .tickerGroup span:not(:first-child) { display: none; }
 }
 @media (hover: hover) {
   .tickerWindow:hover .tickerTrack { animation-play-state: paused; }

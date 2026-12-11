@@ -12,7 +12,6 @@ const firstStarts = Date.parse("2026-12-12T19:00:00-03:00");
 type Checkout = Partial<Record<"zeroSingle" | "zeroDouble" | "firstSingle" | "firstDouble", string>>;
 
 const lotLabels = {
-  upcoming: "Abre às 19h",
   open: "Liberado agora",
   locked: "Bloqueado",
   closed: "Encerrado",
@@ -86,25 +85,24 @@ function Ticket({ seats, price, note, href, active }: {
 
 export default function TicketOffer({ initialTime, checkout, children }: { initialTime: number; checkout: Checkout; children: ReactNode }) {
   const now = useClock(initialTime);
-  const beforeZero = now < zeroStarts;
-  const beforeFirst = now < firstStarts;
-  const zeroOpen = !beforeZero && beforeFirst;
-  const firstOpen = !beforeFirst;
-  const seconds = Math.max(0, Math.ceil(((beforeZero ? zeroStarts : firstStarts) - now) / 1000));
-  const days = seconds > 86400 ? Math.floor(seconds / 86400) : 0;
+  const countdownStarted = now >= zeroStarts;
+  const zeroOpen = now < firstStarts;
+  const firstOpen = !zeroOpen;
+  const countdownTime = Math.max(now, zeroStarts);
+  const seconds = Math.max(0, Math.ceil((firstStarts - countdownTime) / 1000));
   const countdown = [
-    [days, "DIAS"],
-    [Math.floor((seconds - days * 86400) / 3600), "HRS"],
+    [0, "DIAS"],
+    [Math.floor(seconds / 3600), "HRS"],
     [Math.floor(seconds / 60) % 60, "MIN"],
     [seconds % 60, "SEG"],
   ] as const;
   const clock = countdown.map(([value, unit]) => (
     <span key={unit}><b key={value} className={styles.clockFlip}>{String(value).padStart(2, "0")}</b><small>{unit}</small></span>
   ));
-  const lotProgress = zeroOpen ? (now - zeroStarts) / (firstStarts - zeroStarts) : 0;
+  const lotProgress = (countdownTime - zeroStarts) / (firstStarts - zeroStarts);
 
   const zeroLot = (
-    <Lot key="zero" title="Lote Zero" availability="Disponível de 11/12, às 19h, até 12/12, às 19h." status={beforeZero ? "upcoming" : zeroOpen ? "open" : "closed"}>
+    <Lot key="zero" title="Lote Zero" availability={zeroOpen ? "Condição válida até 12/12, às 19h." : "Encerrou em 12/12, às 19h."} status={zeroOpen ? "open" : "closed"}>
       <Ticket seats={1} price={297} note="Economiza R$ 200 em relação ao próximo lote." active={zeroOpen} href={checkout.zeroSingle} />
       <Ticket seats={2} price={497} note="Vem com teu sócio ou traz alguém da tua equipe." active={zeroOpen} href={checkout.zeroDouble} />
     </Lot>
@@ -122,34 +120,32 @@ export default function TicketOffer({ initialTime, checkout, children }: { initi
       <a href="#ingressos" className={`${layout.urgencyBar} ${styles.urgency}`}>
         <span className={`${layout.urgencyLabel} ${styles.urgencyLabel}`}>
           <span>
-            {beforeZero ? "LOTE ZERO ABRE EM" : zeroOpen ? "LOTE ZERO · VIRADA EM" : "LOTE 01 LIBERADO"}
-            {beforeFirst && <small>{beforeZero ? "11/12 às 19h" : "12/12 às 19h"}</small>}
+            {zeroOpen ? "LOTE ZERO LIBERADO" : "LOTE 01 LIBERADO"}
+            {zeroOpen && <small>{countdownStarted ? "Virada em 12/12 às 19h" : "Contagem começa às 19h"}</small>}
           </span>
         </span>
-        {beforeFirst && <span className={layout.timer} role="timer" aria-live="off">{clock}</span>}
-        {zeroOpen && <span className={styles.urgencyProgress} aria-hidden="true" style={{ width: `${lotProgress * 100}%` }} />}
+        {zeroOpen && <span className={layout.timer} role="timer" aria-live="off">{clock}</span>}
+        {zeroOpen && countdownStarted && <span className={styles.urgencyProgress} aria-hidden="true" style={{ width: `${lotProgress * 100}%` }} />}
       </a>
-      {beforeFirst && (
+      {zeroOpen && (
         <div className={styles.countdownBand}>
           <div className={styles.countdownInner}>
             <div>
-              <h3>{beforeZero ? "LOTE ZERO ABRE ÀS 19H" : "LOTE ZERO LIBERADO!"}</h3>
-              <p>A melhor condição de ingresso desta edição, disponível por apenas 24 horas.</p>
+              <h3>LOTE ZERO LIBERADO!</h3>
+              <p>A melhor condição de ingresso desta edição.</p>
             </div>
             <div className={styles.countdownGroup}>
-              <strong>{beforeZero ? "TEMPO RESTANTE PARA A ABERTURA" : "TEMPO RESTANTE PARA A VIRADA DE LOTE"}</strong>
+              <strong>{countdownStarted ? "TEMPO PARA A VIRADA DE LOTE" : "CONTAGEM COMEÇA ÀS 19H"}</strong>
               <div className={styles.countdown} role="timer" aria-live="off">{clock}</div>
-              <p>Condição válida até 12/12, às 19h.</p>
             </div>
           </div>
         </div>
       )}
       <div id="lotes" className={styles.lots}>
-        {beforeFirst ? <>{zeroLot}{firstLot}</> : <>{firstLot}{zeroLot}</>}
-        {beforeFirst && <p>Após o encerramento do LOTE ZERO, os ingressos serão vendidos pelos novos valores.</p>}
+        {zeroOpen ? <>{zeroLot}{firstLot}</> : <>{firstLot}{zeroLot}</>}
       </div>
       {children}
-      {beforeFirst && <div className={layout.action}>
+      {zeroOpen && <div className={layout.action}>
         <a href="#lotes" className={`${layout.cta} ${styles.button}`}>GARANTE TEU INGRESSO ANTES DA VIRADA DE LOTE<ArrowRight className={layout.ctaArrow} aria-hidden="true" /></a>
       </div>}
     </>
