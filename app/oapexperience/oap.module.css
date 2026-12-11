@@ -15,6 +15,17 @@
   --color-muted: #c3d5e5;
   --color-muted-dim: #9bb2c8;
   --dest-accent: #7eeaf4;
+  --oficina-accent: var(--cyan);
+  --oficina-accent-deep: #54a8cc;
+  --oficina-ink: var(--color-offwhite);
+  --oficina-muted: var(--muted);
+  --oficina-surface: var(--surface);
+  --oficina-dark: #040b15;
+  --oficina-button-ink: #061724;
+  --oficina-line: var(--line);
+  --oficina-glow: #47d4f680;
+  --oficina-glow-soft: #79ddeb12;
+  --portrait-color: grayscale(1) sepia(1) hue-rotate(155deg) saturate(1.25);
   background: radial-gradient(ellipse at top,#133359,transparent 42rem), var(--color-bg);
   color: #f4faff;
 }
@@ -77,7 +88,7 @@
   height: 111%;
   object-fit: contain;
   transform: translateX(-50%) scale(var(--opening-scale, 1));
-  filter: drop-shadow(-8px 0 20px #39e1ff67);
+  filter: var(--portrait-color) drop-shadow(-8px 0 20px #39e1ff67);
 }
 .theme .hero .brand {
   margin: 0 auto 18px;
@@ -112,6 +123,7 @@
   border-color: var(--line);
 }
 .theme .lessonTitle > span { color: var(--cyan); border-color: #4fa0bc; }
+.theme .authorPhoto img { filter: var(--portrait-color); }
 .theme .attention {
   display: flex;
   justify-content: center;
@@ -145,6 +157,14 @@
   --color-muted-dim: var(--light-muted);
   --color-blue: var(--light-blue);
   --dest-accent: var(--light-blue);
+  --oficina-accent: var(--light-blue);
+  --oficina-accent-deep: #4684a5;
+  --oficina-ink: var(--light-ink);
+  --oficina-muted: var(--light-muted);
+  --oficina-surface: #f4f9fc;
+  --oficina-button-ink: #fff;
+  --oficina-line: var(--light-border);
+  --oficina-glow: #15638a22;
   background: #fff;
   color: var(--light-ink);
 }
