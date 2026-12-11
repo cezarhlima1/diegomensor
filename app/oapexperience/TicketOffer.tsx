@@ -1,6 +1,7 @@
 "use client";
 
 import { useClock } from "@/components/oficina-organizada/useClock";
+import layout from "@/components/oficina-organizada/oficina-organizada.module.css";
 import styles from "./oap.module.css";
 
 const zeroStarts = Date.parse("2026-12-11T19:00:00-03:00");
@@ -22,10 +23,10 @@ function Ticket({ seats, price, note, href, active }: {
     <strong className={styles.price}>{price}</strong>
     {note && <p>{note}</p>}
     {active && (href ? (
-      <a className={styles.button} href={href}>{action}</a>
+      <a className={`${layout.cta} ${styles.button}`} href={href}>{action}</a>
     ) : (
       <>
-        <button className={styles.button} type="button" disabled>{action}</button>
+        <button className={`${layout.cta} ${styles.button}`} type="button" disabled>{action}</button>
         <p className={styles.checkoutStatus}>Link de compra indisponível</p>
       </>
     ))}
@@ -48,7 +49,15 @@ export default function TicketOffer({ initialTime, checkout }: { initialTime: nu
 
   return (
     <div className={styles.lots}>
-      <div className={`${styles.card} ${styles.timerCard}`}>
+      <a href="#ingressos" className={`${layout.urgencyBar} ${styles.urgency}`}>
+        <span className={layout.urgencyLabel}>
+          {beforeZero ? "LOTE ZERO ABRE EM" : zeroOpen ? "LOTE ZERO TERMINA EM" : firstOpen ? "LOTE 01 · VER INGRESSOS" : "VENDAS ENCERRADAS"}
+        </span>
+        {(beforeZero || zeroOpen) && <span className={layout.timer} role="timer" aria-live="off">
+          {countdown.map(([value, unit]) => <span key={unit}><b>{String(value).padStart(2, "0")}</b><small>{unit}</small></span>)}
+        </span>}
+      </a>
+      <div className={styles.card}>
         <h3>{beforeZero ? "O lote zero abre em breve" : zeroOpen ? "Lote zero liberado!" : firstOpen ? "Lote 01 liberado!" : "Venda de ingressos encerrada"}</h3>
         {(beforeZero || zeroOpen) && <>
           <p>A melhor condição de ingresso desta edição, disponível por apenas 24 horas.</p>
@@ -76,7 +85,7 @@ export default function TicketOffer({ initialTime, checkout }: { initialTime: nu
         </article>
       </div>
       {now < firstStarts && <p>Após o encerramento do lote zero, os ingressos serão vendidos pelos novos valores.</p>}
-      {zeroOpen && <a className={styles.button} href="#lotes">GARANTE TEU INGRESSO ANTES DA VIRADA DE LOTE</a>}
+      {zeroOpen && <a className={`${layout.cta} ${styles.button}`} href="#lotes">GARANTE TEU INGRESSO ANTES DA VIRADA DE LOTE</a>}
     </div>
   );
 }

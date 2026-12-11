@@ -4,7 +4,12 @@ import Image from "next/image";
 import { useEffect, useRef, type ReactNode } from "react";
 import styles from "./oficina-organizada.module.css";
 
-export default function ScrollOpening({ children }: { children: ReactNode }) {
+export default function ScrollOpening({ children, artwork, brand, className }: {
+  children: ReactNode;
+  artwork?: ReactNode;
+  brand?: ReactNode;
+  className?: string;
+}) {
   const scene = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const root = scene.current;
@@ -41,14 +46,14 @@ export default function ScrollOpening({ children }: { children: ReactNode }) {
       if (frame) cancelAnimationFrame(frame);
     };
   }, []);
-  return <div ref={scene} className={styles.photoScene}>
+  return <div ref={scene} className={className ? `${styles.photoScene} ${className}` : styles.photoScene}>
     <div className={styles.photoSticky}>
-      <Image className={styles.openingPhoto} src="/oficina-organizada/fotoquadro1.webp" alt="Diego Mensor mostrando o quadro de serviços dentro da própria oficina" fill sizes="100vw" priority />
+      {artwork ?? <Image className={styles.openingPhoto} src="/oficina-organizada/fotoquadro1.webp" alt="Diego Mensor mostrando o quadro de serviços dentro da própria oficina" fill sizes="100vw" priority />}
       <div className={styles.openingGradient} aria-hidden="true" />
       <div className={styles.openingFade} aria-hidden="true" />
     </div>
     <div className={styles.openingContent}>
-      <Image className={styles.openingLogo} src="/logooo.branca.png" alt="Operação: Oficina Organizada" width={1774} height={887} sizes="96px" />
+      {brand ?? <Image className={styles.openingLogo} src="/logooo.branca.png" alt="Operação: Oficina Organizada" width={1774} height={887} sizes="96px" />}
       {children}
     </div>
   </div>;
