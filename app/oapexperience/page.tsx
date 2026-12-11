@@ -78,15 +78,15 @@ export default function OapExperiencePage() {
       <main>
         <section id="inicio" className={styles.hero}>
           <div className={styles.stage}>
-            <Image className={styles.stagePortrait} src="/diego.jpeg" width={800} height={800} sizes="(max-width: 760px) 100vw, 65vw" priority alt="Diego Mensor, anfitrião do OAP Experience" />
-            <div className={styles.stageCaption}>Diego Mensor <span>•</span> Anfitrião</div>
+            <p className={styles.edition}>Segunda <strong>edição</strong></p>
+            <h1 className={styles.wordmark}><strong>OAP</strong><span>Experience</span></h1>
+            <Image className={styles.stagePortrait} src="/oapexperience/diego-palco.webp" width={850} height={1231} sizes="(max-width: 840px) 70vw, 480px" priority alt="Diego Mensor com óculos, microfone e luz de palco ciano" />
+            <div className={styles.stageCaption}>Com Diego Mensor</div>
           </div>
           <div className={styles.heroCopy}>
             <p className={styles.eyebrow}>Vagas limitadas • Evento presencial</p>
-            <h1 className={styles.wordmark}><strong>OAP</strong><span>Experience</span></h1>
-            <p className={styles.edition}>Segunda <strong>edição</strong></p>
-            <p className={styles.promise}>Um dia inteiro de gestão aplicada à <strong>VIDA REAL</strong> da oficina, para aprender a administrar a estrutura que tu já construiu, aumentar teus resultados e reduzir a dependência da operação em ti.</p>
-            <p className={styles.date}><strong>30 de janeiro de 2027</strong><span>Blumenau/SC</span><small>Sábado • 100% presencial</small></p>
+            <p className={styles.promise}><span>Um dia inteiro de gestão aplicada à <strong>vida real</strong> da oficina,</span> para aprender a administrar a estrutura que tu já construiu, aumentar teus resultados e reduzir a dependência da operação em ti.</p>
+            <p className={styles.date}><time dateTime="2027-01-30">30 JAN <b>2027</b></time><span>Blumenau/SC</span><small>Sábado • 100% presencial</small></p>
             <BuyLink>QUERO GARANTIR MEU INGRESSO</BuyLink>
           </div>
         </section>
