@@ -1,6 +1,6 @@
 import { Logo } from "./icons";
 
-export default function Footer({ compact = false }: { compact?: boolean } = {}) {
+export default function Footer({ compact = false, instagram }: { compact?: boolean; instagram?: string } = {}) {
   return (
     <footer className="border-t border-line py-12 relative z-[1]">
       <div className="wrap flex flex-wrap items-start justify-between gap-7">
@@ -26,7 +26,11 @@ export default function Footer({ compact = false }: { compact?: boolean } = {}) 
 
         <div className={`${compact ? "" : "border-t border-line mt-[34px] pt-[22px] "}w-full font-mono text-xs text-muted-dim flex flex-wrap justify-between gap-3.5`}>
           <span>© MENSOR TREINAMENTOS LTDA - Todos os direitos reservados</span>
-          <span className="text-blue">@diegomensor</span>
+          {instagram ? (
+            <a className="text-blue" href={`https://www.instagram.com/${instagram}/`}>@{instagram}</a>
+          ) : (
+            <span className="text-blue">@diegomensor</span>
+          )}
         </div>
       </div>
     </footer>
