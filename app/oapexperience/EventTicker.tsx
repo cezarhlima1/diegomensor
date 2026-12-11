@@ -1,15 +1,25 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import styles from "./oap.module.css";
 
 const message = "OAP EXPERIENCIA 2027";
 
 export default function EventTicker() {
-  const [paused, setPaused] = useState(false);
+  const [reduceMotion, setReduceMotion] = useState(false);
+  const [playback, setPlayback] = useState<"auto" | "playing" | "paused">("auto");
+  const playing = playback === "auto" ? !reduceMotion : playback === "playing";
+
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReduceMotion(preference.matches);
+    update();
+    preference.addEventListener("change", update);
+    return () => preference.removeEventListener("change", update);
+  }, []);
 
   return (
-    <div className={styles.ticker} data-paused={paused}>
+    <div className={styles.ticker} data-playback={playback}>
       <span className="sr-only">{message}</span>
       <div className={styles.tickerWindow} aria-hidden="true">
         <div className={styles.tickerTrack}>
@@ -23,10 +33,10 @@ export default function EventTicker() {
       <button
         type="button"
         className={styles.tickerControl}
-        aria-label={paused ? "Retomar letreiro" : "Pausar letreiro"}
-        onClick={() => setPaused(!paused)}
+        aria-label={playing ? "Pausar letreiro" : "Reproduzir letreiro"}
+        onClick={() => setPlayback(playing ? "paused" : "playing")}
       >
-        <span aria-hidden="true">{paused ? "▶" : "Ⅱ"}</span>
+        <span aria-hidden="true">{playing ? "Ⅱ" : "▶"}</span>
       </button>
     </div>
   );

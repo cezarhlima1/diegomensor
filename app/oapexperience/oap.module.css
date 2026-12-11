@@ -583,38 +583,35 @@
   box-shadow: 0 0 35px #22b6f02c;
 }
 .tickerWindow { display: flex; align-items: center; min-width: 0; flex: 1; overflow: hidden; }
-.tickerTrack { display: flex; width: max-content; }
-.tickerGroup { display: flex; flex: none; justify-content: space-around; align-items: center; gap: 1.75rem; width: max-content; min-width: 100vw; padding-inline: .9rem; }
+.tickerTrack { display: flex; flex: none; width: max-content; animation: passEventDetails 27s linear infinite; }
+.ticker[data-playback="paused"] .tickerTrack { animation-play-state: paused; }
+.tickerGroup { display: flex; flex: none; justify-content: space-around; align-items: center; gap: 1.75rem; width: max-content; min-width: 100vw; padding-inline: .875rem; }
 .tickerGroup span { display: inline-flex; align-items: center; gap: 1.75rem; padding-block: .75rem; font-size: .78rem; font-weight: 850; letter-spacing: .12em; white-space: nowrap; }
 .tickerGroup span::before { content: ""; width: 5px; height: 5px; transform: rotate(45deg); background: var(--cyan); box-shadow: 0 0 12px var(--cyan); }
 .tickerControl { flex: none; width: 52px; border: 0; border-inline-start: 1px solid #65e0fa50; color: var(--cyan); background: #07182b; font-size: 1rem; font-weight: 850; cursor: pointer; }
 .tickerControl:hover { background: #164360; }
 .theme .tickerControl:focus-visible { outline-offset: -5px; }
+@keyframes passEventDetails {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
 
 @media (max-width: 767px) {
   .theme .urgency { justify-content: center; gap: 16px; }
   .urgencyLabel small { font-size: .63rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .tickerTrack { animation: passEventDetails 30s linear infinite; }
-  .ticker[data-paused="true"] .tickerTrack { animation-play-state: paused; }
   .clockFlip { animation: enterDigit .24s ease-out; }
   .urgencyProgress { transition: width 1s linear; }
   .theme .lesson,.theme .ticket { transition: border-color .24s ease, box-shadow .24s ease; }
   .theme .lesson::before { transition: opacity .25s ease; }
   .guestPhoto { transition: transform .25s ease, box-shadow .25s ease; }
-  @keyframes passEventDetails {
-    from { transform: translateX(-50%); }
-    to { transform: translateX(0); }
-  }
   @keyframes enterDigit { from { opacity: .38; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
 }
 @media (prefers-reduced-motion: reduce) {
-  .tickerControl,.tickerGroup[aria-hidden="true"] { display: none; }
-  .tickerTrack,.tickerGroup { width: 100%; }
-  .tickerGroup { min-width: 0; flex-wrap: wrap; justify-content: center; column-gap: 1.25rem; row-gap: 0; padding-block: .4rem; }
-  .tickerGroup span { gap: .5rem; padding-block: .25rem; }
-  .tickerGroup span:not(:first-child) { display: none; }
+  /* Reproduz somente quando a pessoa opta por ligar o letreiro. */
+  .theme .ticker[data-playback="playing"] .tickerTrack { animation: passEventDetails 27s linear infinite !important; }
+  .theme .ticker[data-playback="paused"] .tickerTrack { animation: passEventDetails 27s linear infinite paused !important; }
 }
 @media (hover: hover) {
   .theme .lesson:hover,.theme .lot[data-status="open"] .ticket:hover { border-color: #5db5da; box-shadow: 0 6px 22px #123f6610; }
