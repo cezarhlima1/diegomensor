@@ -47,19 +47,23 @@ const audience = [
 
 const inclusions = [
   "Um dia inteiro de imersão presencial.",
-  "Pack de documentos para oficina",
-  "Pack de WhatsApp para atendimento",
   "Conteúdos de gestão aplicado à oficina.",
   "Aulas com especialistas convidados.",
   "Networking com donos de oficina.",
 ];
 
+const bonuses = [
+  "Pack de documentos para oficina",
+  "Pack de WhatsApp para atendimento",
+];
+
 const managementAction = "Quero gestão pra minha oficina em 2027";
-const whatsappGroupCheckout = "https://payfast.greenn.com.br/pre-checkout/212568?o_wbJNpw=1&utm_source=whatsapp&utm_medium=grupo&utm_campaign=destrave_dezembro";
+const defaultCheckout = "https://payfast.greenn.com.br/pre-checkout/212568?o_wbJNpw=1";
+const whatsappGroupCheckout = `${defaultCheckout}&utm_source=whatsapp&utm_medium=grupo&utm_campaign=destrave_dezembro`;
 
 const openingPhotos = [
   { file: "diego-com-a-turma", alt: "Diego Mensor ao lado do quadro, diante dos participantes" },
-  { file: "caderno-de-anotacoes", alt: "Caderno de anotações de um participante da imersão" },
+  { file: "caderno-de-anotacoes", alt: "Caderno de anotações de um participante da imersão", inverted: true },
   { file: "diego-no-treinamento", alt: "Diego Mensor explicando processos de oficina", inverted: true },
   { file: "materiais-da-imersao", alt: "Cadernos e materiais nas cadeiras dos participantes", inverted: true },
   { file: "aula-na-oficina", alt: "Diego Mensor falando com os participantes na oficina", inverted: true },
@@ -242,14 +246,18 @@ export default async function OapExperiencePage({ searchParams }: {
             <p className={`${layout.eventFormat} ${styles.eventFormat}`}>100% PRESENCIAL</p>
           </div>
           <TicketOffer initialTime={Date.now()} checkout={{
-            zeroSingle: campaignCheckout ?? process.env.OAP_CHECKOUT_ZERO_INDIVIDUAL,
-            zeroDouble: campaignCheckout ?? process.env.OAP_CHECKOUT_ZERO_DUPLO,
-            firstSingle: campaignCheckout ?? process.env.OAP_CHECKOUT_LOTE_01_INDIVIDUAL,
-            firstDouble: campaignCheckout ?? process.env.OAP_CHECKOUT_LOTE_01_DUPLO,
+            zeroSingle: campaignCheckout ?? (process.env.OAP_CHECKOUT_ZERO_INDIVIDUAL?.trim() || defaultCheckout),
+            zeroDouble: campaignCheckout ?? (process.env.OAP_CHECKOUT_ZERO_DUPLO?.trim() || defaultCheckout),
+            firstSingle: campaignCheckout ?? (process.env.OAP_CHECKOUT_LOTE_01_INDIVIDUAL?.trim() || defaultCheckout),
+            firstDouble: campaignCheckout ?? (process.env.OAP_CHECKOUT_LOTE_01_DUPLO?.trim() || defaultCheckout),
           }}>
             <div className={styles.inclusions} data-motion>
               <h3>O QUE ESTÁ INCLUSO NO TEU INGRESSO?</h3>
               <Checklist items={inclusions} />
+              <div className={styles.bonuses}>
+                <h3>BÔNUS</h3>
+                <Checklist items={bonuses} />
+              </div>
             </div>
           </TicketOffer>
         </section>
