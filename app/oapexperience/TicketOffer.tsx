@@ -8,7 +8,6 @@ import styles from "./oap.module.css";
 
 const zeroStarts = Date.parse("2026-12-11T19:00:00-03:00");
 const firstStarts = Date.parse("2026-12-12T19:00:00-03:00");
-const eventDayEnds = Date.parse("2027-01-31T00:00:00-03:00");
 
 type Checkout = Partial<Record<"zeroSingle" | "zeroDouble" | "firstSingle" | "firstDouble", string>>;
 
@@ -44,7 +43,7 @@ export default function TicketOffer({ initialTime, checkout, children }: { initi
   const beforeZero = now < zeroStarts;
   const beforeFirst = now < firstStarts;
   const zeroOpen = !beforeZero && beforeFirst;
-  const firstOpen = !beforeFirst && now < eventDayEnds;
+  const firstOpen = !beforeFirst;
   const seconds = Math.max(0, Math.ceil(((beforeZero ? zeroStarts : firstStarts) - now) / 1000));
   const days = seconds > 86400 ? Math.floor(seconds / 86400) : 0;
   const countdown = [
@@ -76,7 +75,7 @@ export default function TicketOffer({ initialTime, checkout, children }: { initi
     <article className={`${styles.lot} ${firstOpen ? styles.featuredLot : ""}`}>
       <header className={styles.lotHeader}>
         <h3>LOTE 01</h3>
-        {!beforeFirst && <span className={styles.lotBadge}>{firstOpen ? "● LIBERADO AGORA" : "Encerrado"}</span>}
+        {firstOpen && <span className={styles.lotBadge}>● LIBERADO AGORA</span>}
       </header>
       <div className={styles.lotDetails}>
         <div className={`${styles.ticketGrid} ${beforeFirst ? styles.blurred : ""}`} aria-hidden={beforeFirst || undefined}>
@@ -99,12 +98,11 @@ export default function TicketOffer({ initialTime, checkout, children }: { initi
       <a href="#ingressos" className={`${layout.urgencyBar} ${styles.urgency}`}>
         <span className={`${layout.urgencyLabel} ${styles.urgencyLabel}`}>
           <span>
-            {beforeZero ? "LOTE ZERO ABRE EM" : zeroOpen ? "VIRADA DE LOTE EM" : firstOpen ? "LOTE 01 LIBERADO" : "VENDAS ENCERRADAS"}
+            {beforeZero ? "LOTE ZERO ABRE EM" : zeroOpen ? "LOTE ZERO · VIRADA EM" : "LOTE 01 LIBERADO"}
             {beforeFirst && <small>{beforeZero ? "11/12 às 19h" : "12/12 às 19h"}</small>}
           </span>
         </span>
         {beforeFirst && <span className={layout.timer} role="timer" aria-live="off">{clock}</span>}
-        <span className={styles.urgencyAction}>VER INGRESSOS <ArrowRight /></span>
         {zeroOpen && <span className={styles.urgencyProgress} aria-hidden="true" style={{ width: `${lotProgress * 100}%` }} />}
       </a>
       {beforeFirst && (

@@ -50,6 +50,17 @@ const audience = [
   "Quer que a oficina continue crescendo sem que tudo dependa de ti.",
 ];
 
+const inclusions = [
+  "Um dia inteiro de imersão presencial.",
+  "Pack de documentos para oficina",
+  "Pack de WhatsApp para atendimento",
+  "Conteúdos de gestão aplicado à oficina.",
+  "Aulas com especialistas convidados.",
+  "Networking com donos de oficina.",
+];
+
+const managementAction = "Quero gestão pra minha oficina em 2027";
+
 const faqs = [
   ["O evento é presencial?", "Sim. O OAP Experience é 100% presencial, no sábado, 30 de janeiro de 2027."],
   ["Qual é o local do evento?", "O evento será em Blumenau/SC. O endereço será informado pela organização."],
@@ -98,6 +109,8 @@ export default function OapExperiencePage() {
               <p className={`${layout.eventFormat} ${styles.eventFormat}`}>SÁBADO • 100% PRESENCIAL</p>
             </div>
           </ScrollOpening>
+        </section>
+        <section className={`${layout.section} ${styles.light} ${styles.benefits}`}>
           <div className={layout.heroBenefits} id="conteudo-imersao" data-motion>
             <h2>Durante a imersão tu vai:</h2>
             <Checklist items={benefits} />
@@ -113,11 +126,11 @@ export default function OapExperiencePage() {
               {problems.map(item => <li key={item}><span aria-hidden="true">×</span><strong>{item}</strong></li>)}
             </ul>
             <p className={`${layout.problemConclusion} ${styles.conclusion}`}>O problema é que a tua oficina cresceu, mas talvez a tua gestão não tenha acompanhado esse crescimento.</p>
-            <BuyLink>QUERO TER MAIS CONTROLE DA MINHA OFICINA</BuyLink>
+            <BuyLink>{managementAction}</BuyLink>
           </div>
         </section>
 
-        <section id="programa" className={`${layout.section} ${styles.light}`}>
+        <section id="programa" className={`${layout.section} ${styles.panel}`}>
           <div className={layout.container} data-motion><h2>DURANTE A IMERSÃO TU VAI <em>APRENDER:</em></h2></div>
           <div className={layout.lessonGrid}>
             {topics.map(([title, description], index) => (
@@ -144,6 +157,15 @@ export default function OapExperiencePage() {
           </div>
           <div className={layout.narrow} data-motion>
             <p className={`${layout.otherOptions} ${styles.callout}`}>Além disso, teremos especialistas convidados e a oportunidade de trocar experiências com outros empresários do setor.</p>
+          </div>
+          <div className={styles.guestPhotos} aria-label="Três retratos ilustrativos de especialistas convidados ainda não revelados" role="img" data-motion>
+            {[1, 2, 3].map(guest => (
+              <div className={styles.guestPhoto} key={guest} aria-hidden="true">
+                <div className={styles.guestSilhouette}><span /></div>
+              </div>
+            ))}
+          </div>
+          <div className={layout.action}>
             <BuyLink>QUERO VIVER ESSA EXPERIÊNCIA</BuyLink>
           </div>
         </section>
@@ -162,21 +184,26 @@ export default function OapExperiencePage() {
             </div>
             <div className={layout.authorCopy}>
               <h2>Eu vou te ensinar.</h2>
-              <p>Sou <strong>DIEGO MENSOR</strong>, trabalho há mais de 24 anos dentro de oficina e há 14 anos sou dono dela.</p>
-              <p>Hoje, além de administrar duas oficinas, ajudo outros donos de oficina a organizarem a gestão, os processos e a equipe.</p>
-              <p>No dia 30 de janeiro, quero estar <strong>CARA A CARA</strong> contigo, compartilhando tudo isso.</p>
+              <p>Sou <strong>DIEGO MENSOR</strong>, tenho mais de 24 anos de experiência dentro de oficina e há 14 anos vivo os desafios de ser dono de uma.</p>
+              <p>Hoje, além de estar à frente de duas oficinas, ajudo outros empresários a organizarem seus processos, terem controle sobre suas equipes e construírem empresas mais lucrativas, que não dependam deles pra tudo.</p>
+              <p>E no dia <strong>30 de janeiro, em Blumenau</strong>, quero estar <strong>CARA A CARA</strong> contigo pra compartilhar o que aprendi e aplico todos os dias dentro das minhas oficinas.</p>
+              <p className={styles.authorStatement}><strong>Sem teoria bonita. Gestão de verdade, pra quem vive a realidade de uma oficina.</strong></p>
               <BuyLink>QUERO PARTICIPAR DA IMERSÃO</BuyLink>
             </div>
           </div>
         </section>
 
-        <section id="ingressos" className={`${layout.section} ${styles.light} ${styles.offer}`}>
-          <div className={`${layout.container} ${styles.offerIntro}`} data-motion>
+        <section className={`${layout.section} ${styles.manifesto}`}>
+          <div className={layout.container} data-motion>
             <h2><em>2027</em> NÃO É ANO PRA AMADOR.</h2>
-            <p>Tu já aprendeu a construir uma oficina. Agora precisa aprender a administrar uma empresa.</p>
+            <div className={layout.action}><BuyLink>{managementAction}</BuyLink></div>
           </div>
+        </section>
+
+        <section id="ingressos" className={`${layout.section} ${styles.light} ${styles.offer}`}>
           <div className={layout.narrow} data-motion>
             <h2>GARANTE TEU INGRESSO</h2>
+            <p className={styles.offerLead}>Tu já aprendeu a construir uma oficina. Agora precisa aprender a administrar uma empresa.</p>
             <p className={styles.eyebrow}>OAP EXPERIENCE — SEGUNDA EDIÇÃO</p>
             <div className={`${layout.eventDate} ${styles.eventDate}`}>
               <span><Calendar aria-hidden="true" />30 de janeiro de 2027</span><span>Blumenau/SC</span>
@@ -189,9 +216,9 @@ export default function OapExperiencePage() {
             firstSingle: process.env.OAP_CHECKOUT_LOTE_01_INDIVIDUAL,
             firstDouble: process.env.OAP_CHECKOUT_LOTE_01_DUPLO,
           }}>
-            <div className={`${layout.narrow} ${styles.inclusions}`}>
+            <div className={styles.inclusions} data-motion>
               <h3>O QUE ESTÁ INCLUSO NO TEU INGRESSO?</h3>
-              <Checklist items={["Um dia inteiro de imersão presencial.", "Conteúdo de gestão aplicado à oficina.", "Especialistas convidados.", "Networking com donos de oficina."]} />
+              <Checklist items={inclusions} />
             </div>
           </TicketOffer>
         </section>
