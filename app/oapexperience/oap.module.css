@@ -32,7 +32,6 @@
   --oficina-line: var(--line);
   --oficina-glow: #47d4f680;
   --oficina-glow-soft: #79ddeb12;
-  --portrait-color: grayscale(1) sepia(1) hue-rotate(155deg) saturate(1.25);
   background: radial-gradient(ellipse at top,#133359,transparent 42rem), var(--color-bg);
   color: #f4faff;
 }
@@ -60,10 +59,14 @@
   justify-items: center;
   isolation: isolate;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse at 51% 67%,#59e1f5b8,#207caf91 24%,transparent 56%),
-    repeating-linear-gradient(0deg,transparent 0 4px,#8fc6ec07 5px 6px),
-    linear-gradient(125deg,#103656,var(--navy-deep) 46%,#174369);
+  background: var(--navy-deep);
+}
+.artwork::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,#091c30b3,transparent 38%,transparent 75%,#091c3040);
+  pointer-events: none;
 }
 .artworkEdition {
   z-index: 2;
@@ -76,30 +79,10 @@
   text-transform: uppercase;
 }
 .artworkEdition b,.brand span { color: var(--cyan); }
-.artworkMark {
-  position: absolute;
-  inset: 22% auto auto;
-  font-family: var(--font-archivo), sans-serif;
-  font-size: clamp(110px, 26vw, 330px);
-  font-weight: 900;
-  line-height: .94;
-  padding-inline: .08em;
-  letter-spacing: -.055em;
-  background: linear-gradient(#eaffff 12%,#82e4f2 48%,#347dba 87%);
-  background-clip: text;
-  color: transparent;
-  transform: scaleX(.74) scaleY(1.28);
-  transform-origin: center top;
-}
-.portrait {
-  position: absolute;
-  top: 26%;
-  left: 54%;
-  width: auto;
-  height: 111%;
-  object-fit: contain;
-  transform: translateX(-50%) scale(var(--opening-scale, 1));
-  filter: var(--portrait-color) drop-shadow(-8px 0 20px #39e1ff67);
+.openingImage {
+  object-fit: cover;
+  object-position: 50% 41%;
+  transform: translateY(var(--opening-shift, 0px)) scale(var(--opening-scale, 1));
 }
 .theme .hero .brand {
   margin: 0 auto 18px;
@@ -183,7 +166,14 @@
 .theme .lessonTitle > span { color: var(--cyan); border-color: #4fa0bc; padding-bottom: .25rem; }
 .theme .lesson { padding: clamp(18px, 3vw, 27px); border-radius: 12px; }
 .theme .lesson .lessonDescription { width: auto; margin: .55rem 0 0; padding: 0; }
-.theme .authorPhoto img { filter: var(--portrait-color); }
+.theme .authorPhoto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center 72%;
+}
 .theme .attention {
   display: flex;
   justify-content: center;
@@ -587,8 +577,8 @@
 .lockIcon { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid #93c1db; border-radius: 50%; background: #effbff; color: #104e77; }
 .lockIcon svg { width: 22px; height: 22px; }
 @media (max-width: 767px) {
-  .artworkMark { inset-block-start: 19%; font-size: clamp(102px,30vw,232px); }
-  .portrait { top: 22%; }
+  .theme .authorPhoto { width: calc(100% - 40px); max-width: 540px; margin-inline: auto; border: 1px solid var(--line); border-radius: 12px; }
+  .openingImage { object-position: 43% center; }
   .theme .hero .brand { margin-bottom: 15px; }
   .countdownInner { flex-direction: column; gap: 12px; text-align: center; }
   .theme .inclusions .checklist { grid-template-columns: minmax(0,1fr); }
@@ -596,13 +586,9 @@
   .blurred .price { font-size: clamp(1.9rem, 8vw, 2.8rem); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .portrait { transform: translateX(-50%); }
+  .openingImage { transform: none; }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .artwork { background-size: 112% 122%; animation: stageLight 14s ease-in-out infinite alternate; }
-  @keyframes stageLight { from { background-position: 40% 30%; } to { background-position: 71% 68%; } }
-}
 
 .theme .urgencyLabel { align-items: center; }
 .urgencyLabel small { display: block; margin-top: 3px; font-size: .68rem; font-weight: 800; letter-spacing: .02em; }

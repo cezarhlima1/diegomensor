@@ -96,8 +96,7 @@ export default function OapExperiencePage() {
             artwork={
               <div className={styles.artwork}>
                 <span className={styles.artworkEdition} aria-hidden="true">SEGUNDA <b>EDIÇÃO</b></span>
-                <span className={styles.artworkMark} aria-hidden="true">OAP</span>
-                <Image className={styles.portrait} src="/oapexperience/diego-palco.webp" width={850} height={1231} sizes="(max-width: 767px) 46vw, 400px" priority alt="Diego Mensor no palco" />
+                <Image className={styles.openingImage} src="/oapexperience/imersao-na-oficina.webp" fill sizes="100vw" priority alt="Diego Mensor falando a uma turma dentro da oficina" />
               </div>
             }
             brand={<>
@@ -190,7 +189,7 @@ export default function OapExperiencePage() {
         <section className={`${layout.section} ${styles.panel}`}>
           <div className={layout.author} data-motion>
             <div className={`${layout.authorPhoto} ${styles.authorPhoto}`}>
-              <Image src="/diego.jpeg" width={800} height={800} sizes="(max-width: 767px) 100vw, 520px" alt="Diego Mensor" />
+              <Image src="/oapexperience/diego-na-oficina.webp" width={941} height={1672} sizes="(max-width: 767px) calc(100vw - 40px), 520px" alt="Diego Mensor falando ao microfone dentro da oficina" />
             </div>
             <div className={layout.authorCopy}>
               <h2>Eu vou te ensinar.</h2>

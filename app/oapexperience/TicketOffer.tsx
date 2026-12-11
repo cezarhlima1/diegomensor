@@ -103,7 +103,7 @@ export default function TicketOffer({ initialTime, checkout, children }: { initi
 
   const zeroLot = (
     <Lot key="zero" title="Lote Zero" availability={zeroOpen ? "Condição válida até 12/12, às 19h." : "Encerrou em 12/12, às 19h."} status={zeroOpen ? "open" : "closed"}>
-      <Ticket seats={1} price={297} note="Economiza R$ 200 em relação ao próximo lote." active={zeroOpen} href={checkout.zeroSingle} />
+      <Ticket seats={1} price={297} active={zeroOpen} href={checkout.zeroSingle} />
       <Ticket seats={2} price={497} note="Vem com teu sócio ou traz alguém da tua equipe." active={zeroOpen} href={checkout.zeroDouble} />
     </Lot>
   );
