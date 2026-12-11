@@ -117,7 +117,7 @@ export default function OapExperiencePage() {
           </div>
         </section>
 
-        <section id="programa" className={`${layout.section} ${styles.panel}`}>
+        <section id="programa" className={`${layout.section} ${styles.light}`}>
           <div className={layout.container} data-motion><h2>DURANTE A IMERSÃO TU VAI <em>APRENDER:</em></h2></div>
           <div className={layout.lessonGrid}>
             {topics.map(([title, description], index) => (
@@ -138,7 +138,7 @@ export default function OapExperiencePage() {
 
         <section className={`${layout.section} ${styles.panel}`}>
           <div className={layout.container} data-motion>
-            <p className={`${layout.attention} ${styles.attention}`}><span aria-hidden="true">🚨</span> ATENÇÃO</p>
+            <p className={styles.attention}><span aria-hidden="true">!</span> ATENÇÃO</p>
             <h2>NÃO É TEORIA. É GESTÃO QUE FUNCIONA DENTRO DE UMA <em>OFICINA DE VERDADE.</em></h2>
             <p className={`${layout.practiceIntro} ${styles.copy}`}>Durante um dia inteiro, vou compartilhar contigo conhecimentos de gestão que fazem sentido na rotina da oficina.</p>
           </div>
@@ -170,14 +170,11 @@ export default function OapExperiencePage() {
           </div>
         </section>
 
-        <section className={`${layout.section} ${layout.year} ${styles.year}`}>
-          <div className={layout.container} data-motion>
+        <section id="ingressos" className={`${layout.section} ${styles.light} ${styles.offer}`}>
+          <div className={`${layout.container} ${styles.offerIntro}`} data-motion>
             <h2><em>2027</em> NÃO É ANO PRA AMADOR.</h2>
-            <p className={`${layout.yearQuestion} ${styles.copy}`}>Tu já aprendeu a construir uma oficina. Agora precisa aprender a administrar uma empresa.</p>
+            <p>Tu já aprendeu a construir uma oficina. Agora precisa aprender a administrar uma empresa.</p>
           </div>
-        </section>
-
-        <section id="ingressos" className={`${layout.section} ${styles.offer}`}>
           <div className={layout.narrow} data-motion>
             <h2>GARANTE TEU INGRESSO</h2>
             <p className={styles.eyebrow}>OAP EXPERIENCE — SEGUNDA EDIÇÃO</p>
