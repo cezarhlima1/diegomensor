@@ -383,6 +383,18 @@
   color: #fff;
   box-shadow: 0 3px 20px #410e204f;
 }
+.theme .urgency[data-closing-soon="true"] {
+  background: radial-gradient(ellipse at 82% 125%,#c53d58 0%,transparent 52%), linear-gradient(115deg,#75152c,#9f223d 55%,#74162e);
+  border-color: #e06a82;
+  box-shadow: 0 5px 26px #a52a4859;
+}
+.urgency[data-closing-soon="true"] .urgencyLabel {
+  font-size: clamp(.72rem, 2.1vw, .94rem);
+  max-width: none;
+  padding-bottom: 6px;
+  text-shadow: 0 0 14px #ffd5df6b;
+}
+.urgency[data-closing-soon="true"] .urgencyLabel::before { box-shadow: 0 0 11px #ffd6dd; }
 .countdownBand {
   width: 100%;
   margin-block: 16px 32px;
@@ -583,11 +595,35 @@
   background: #efd5dc;
 }
 .closingTrack > span {
+  position: relative;
   display: block;
   width: 90%;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, var(--event-red-deep), #c9485f);
+  background: linear-gradient(90deg, var(--event-red-deep), #da5b75);
+  box-shadow: 0 0 12px #d34d6f8a;
+}
+.urgency .urgencyClosingTrack {
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  border-radius: 0;
+  background: #fdb7c450;
+}
+.urgencyClosingTrack > span { background: linear-gradient(90deg,#ff829f,#ffe6ee); box-shadow: 0 0 12px #ff9eb8; }
+@media (prefers-reduced-motion: no-preference) {
+  .closingTrack > span::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg,transparent 38%,#ffffff88 50%,transparent 62%);
+    background-size: 260% 100%;
+    animation: closingShine 3.5s ease-in-out infinite;
+  }
+  @keyframes closingShine {
+    from { background-position: 100% 0; }
+    to { background-position: 0 0; }
+  }
 }
 .lockOverlay {
   position: absolute;

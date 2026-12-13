@@ -132,15 +132,16 @@ export default function TicketOffer({ initialTime, purchaseLink, checkout, child
 
   return (
     <>
-      <a href="#ingressos" className={`${layout.urgencyBar} ${styles.urgency}`}>
+      <a href="#ingressos" className={`${layout.urgencyBar} ${styles.urgency}`} data-closing-soon={firstOpen || undefined}>
         <span className={`${layout.urgencyLabel} ${styles.urgencyLabel}`}>
           <span>
-            {zeroOpen ? "LOTE ZERO LIBERADO" : "LOTE 01 LIBERADO"}
+            {zeroOpen ? "LOTE ZERO LIBERADO" : "LOTE 01 ENCERRA EM BREVE"}
             {zeroOpen && <small>Virada em 12/12 às 19h</small>}
           </span>
         </span>
         {zeroOpen && <span className={layout.timer} role="timer" aria-live="off">{clock}</span>}
         {zeroOpen && countdownStarted && <span className={styles.urgencyProgress} aria-hidden="true" style={{ width: `${lotProgress * 100}%` }} />}
+        {firstOpen && <span className={`${styles.closingTrack} ${styles.urgencyClosingTrack}`} aria-hidden="true"><span /></span>}
       </a>
       {zeroOpen && (
         <div className={styles.countdownBand}>
