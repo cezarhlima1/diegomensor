@@ -53,8 +53,8 @@ const inclusions = [
 ];
 
 const bonuses = [
-  "Pack de documentos para oficina",
-  "Pack de WhatsApp para atendimento",
+  { title: "Pack de documentos para oficina", image: "bonus-documentos", alt: "Kit com ordem de serviço, checklist de recepção e controle de qualidade" },
+  { title: "Pack de WhatsApp para atendimento", image: "bonus-whatsapp", alt: "Capa do pack com mensagens prontas para atendimento no WhatsApp" },
 ];
 
 const managementAction = "Quero gestão pra minha oficina em 2027";
@@ -257,7 +257,14 @@ export default async function OapExperiencePage({ searchParams }: {
               <Checklist items={inclusions} />
               <div className={styles.bonuses}>
                 <h3>BÔNUS</h3>
-                <Checklist items={bonuses} />
+                <div className={styles.bonusGrid}>
+                  {bonuses.map(({ title, image, alt }) => (
+                    <figure className={styles.bonusCard} key={image}>
+                      <Image src={`/oapexperience/${image}.webp`} alt={alt} width={960} height={960} sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 970px) 46vw, 455px" />
+                      <figcaption>{title}</figcaption>
+                    </figure>
+                  ))}
+                </div>
               </div>
             </div>
           </TicketOffer>

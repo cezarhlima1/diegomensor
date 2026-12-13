@@ -19,7 +19,7 @@ const lotLabels = {
 
 function Lot({ title, availability, status, closingSoon = false, children }: {
   title: string;
-  availability: string;
+  availability?: string;
   status: keyof typeof lotLabels;
   closingSoon?: boolean;
   children: ReactNode;
@@ -31,7 +31,7 @@ function Lot({ title, availability, status, closingSoon = false, children }: {
       <header className={styles.lotHeader}>
         <div>
           <h3>{title}</h3>
-          <p className={styles.availability}>{availability}</p>
+          {availability && <p className={styles.availability}>{availability}</p>}
         </div>
         <span className={styles.lotBadge}>{lotLabels[status]}</span>
       </header>
@@ -110,21 +110,21 @@ export default function TicketOffer({ initialTime, purchaseLink, checkout, child
   const lotProgress = (countdownTime - zeroStarts) / (firstStarts - zeroStarts);
 
   const zeroLot = (
-    <Lot key="zero" title="Lote Zero" availability={zeroOpen ? "Condição válida até 12/12, às 19h." : "Encerrou em 12/12, às 19h."} status={zeroOpen ? "open" : "closed"}>
+    <Lot key="zero" title="Lote Zero" availability={zeroOpen ? "Condição válida até 12/12, às 19h." : undefined} status={zeroOpen ? "open" : "closed"}>
       <Ticket seats={1} price={297} active={zeroOpen} href={checkout.zeroSingle} />
       <Ticket seats={2} price={497} note="Vem com teu sócio ou traz alguém da tua equipe." active={zeroOpen} href={checkout.zeroDouble} />
     </Lot>
   );
 
   const firstLot = (
-    <Lot key="first" title="Lote 01" availability="Disponível a partir de 12/12, às 19h." status={firstOpen ? "open" : "locked"} closingSoon={firstOpen}>
+    <Lot key="first" title="Lote 01" status={firstOpen ? "open" : "locked"} closingSoon={firstOpen}>
       <Ticket seats={1} price={497} active={firstOpen} href={checkout.firstSingle} />
       <Ticket seats={2} price={697} active={firstOpen} href={checkout.firstDouble} />
     </Lot>
   );
 
   const secondLot = (
-    <Lot key="second" title="Lote 02" availability="Abertura a definir." status="locked">
+    <Lot key="second" title="Lote 02" status="locked">
       <Ticket seats={1} price={597} active={false} />
       <Ticket seats={2} price={697} active={false} />
     </Lot>
@@ -157,7 +157,9 @@ export default function TicketOffer({ initialTime, purchaseLink, checkout, child
         </div>
       )}
       <div id="lotes" className={styles.lots}>
-        {zeroOpen ? [zeroLot, firstLot, secondLot] : [firstLot, secondLot, zeroLot]}
+        {zeroLot}
+        {firstLot}
+        {secondLot}
       </div>
       {children}
       {zeroOpen && <div className={layout.action}>
