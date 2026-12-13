@@ -51,6 +51,11 @@ function Lot({ title, availability, status, closingSoon = false, children }: {
             <strong>Disponível na virada de lote</strong>
           </div>
         )}
+        {status === "closed" && (
+          <div className={styles.closedTape} aria-hidden="true">
+            {[1, 2, 3, 4, 5, 6, 7].map(repeat => <span key={repeat}>LOTE ZERO ENCERRADO</span>)}
+          </div>
+        )}
       </div>
     </article>
   );
@@ -126,13 +131,13 @@ export default function TicketOffer({ initialTime, purchaseLink, checkout, child
   const secondLot = (
     <Lot key="second" title="Lote 02" status="locked">
       <Ticket seats={1} price={597} active={false} />
-      <Ticket seats={2} price={697} active={false} />
+      <Ticket seats={2} price={797} active={false} />
     </Lot>
   );
 
   return (
     <>
-      <a href="#ingressos" className={`${layout.urgencyBar} ${styles.urgency}`} data-closing-soon={firstOpen || undefined}>
+      <a href={firstOpen ? purchaseLink : "#ingressos"} className={`${layout.urgencyBar} ${styles.urgency}`} data-closing-soon={firstOpen || undefined}>
         <span className={`${layout.urgencyLabel} ${styles.urgencyLabel}`}>
           <span>
             {zeroOpen ? "LOTE ZERO LIBERADO" : "LOTE 01 ENCERRA EM BREVE"}
@@ -141,7 +146,12 @@ export default function TicketOffer({ initialTime, purchaseLink, checkout, child
         </span>
         {zeroOpen && <span className={layout.timer} role="timer" aria-live="off">{clock}</span>}
         {zeroOpen && countdownStarted && <span className={styles.urgencyProgress} aria-hidden="true" style={{ width: `${lotProgress * 100}%` }} />}
-        {firstOpen && <span className={`${styles.closingTrack} ${styles.urgencyClosingTrack}`} aria-hidden="true"><span /></span>}
+        {firstOpen && (
+          <>
+            <span className={styles.urgencyBuy}>GARANTE TEU INGRESSO <ArrowRight /></span>
+            <span className={`${styles.closingTrack} ${styles.urgencyClosingTrack}`} aria-hidden="true"><span /></span>
+          </>
+        )}
       </a>
       {zeroOpen && (
         <div className={styles.countdownBand}>

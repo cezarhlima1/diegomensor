@@ -395,6 +395,24 @@
   text-shadow: 0 0 14px #ffd5df6b;
 }
 .urgency[data-closing-soon="true"] .urgencyLabel::before { box-shadow: 0 0 11px #ffd6dd; }
+.urgencyBuy {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid #ffdfeb;
+  border-radius: 7px;
+  background: #fff1f5;
+  color: #78162e;
+  box-shadow: 0 0 16px #ffb2c94d;
+  font-size: clamp(.62rem, 2vw, .8rem);
+  font-weight: 900;
+  line-height: 1.15;
+}
+.urgencyBuy svg { width: 14px; height: 14px; }
+.urgency:hover .urgencyBuy,.urgency:focus-visible .urgencyBuy { background: #fff; box-shadow: 0 0 20px #ffb2c98a; }
 .countdownBand {
   width: 100%;
   margin-block: 16px 32px;
@@ -578,6 +596,30 @@
 .blurred { filter: blur(6px); opacity: .48; pointer-events: none; user-select: none; }
 .lot[data-status="closed"] { filter: grayscale(1); }
 .lot[data-status="closed"] .blurred { filter: blur(3px); }
+.closedTape {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 115%;
+  display: flex;
+  justify-content: center;
+  gap: clamp(14px, 3vw, 30px);
+  padding-block: 9px;
+  overflow: hidden;
+  border-block: 1px solid #ffffff6b;
+  background: #242424;
+  color: #fff;
+  box-shadow: 0 5px 15px #0005;
+  transform: translate(-50%, -50%) rotate(-7deg);
+  pointer-events: none;
+}
+.closedTape > span {
+  flex: none;
+  font-size: clamp(.66rem, 1.8vw, .95rem);
+  font-weight: 900;
+  letter-spacing: .09em;
+  white-space: nowrap;
+}
 .closingSoon {
   display: grid;
   gap: 8px;
