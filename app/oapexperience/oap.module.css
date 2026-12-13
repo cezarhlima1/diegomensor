@@ -384,7 +384,7 @@
   box-shadow: 0 3px 20px #410e204f;
 }
 .theme .urgency[data-closing-soon="true"] {
-  background: radial-gradient(ellipse at 82% 125%,#c53d58 0%,transparent 52%), linear-gradient(115deg,#75152c,#9f223d 55%,#74162e);
+  background: radial-gradient(ellipse at 81% 125%,#e3213c 0%,transparent 53%), linear-gradient(115deg,#9d0e21,#c71630 52%,#980b1e);
   border-color: #e06a82;
   box-shadow: 0 5px 26px #a52a4859;
 }
@@ -394,25 +394,13 @@
   padding-bottom: 6px;
   text-shadow: 0 0 14px #ffd5df6b;
 }
-.urgency[data-closing-soon="true"] .urgencyLabel::before { box-shadow: 0 0 11px #ffd6dd; }
-.urgencyBuy {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  gap: 6px;
-  min-height: 36px;
-  padding: 6px 12px;
-  border: 1px solid #ffdfeb;
-  border-radius: 7px;
-  background: #fff1f5;
-  color: #78162e;
-  box-shadow: 0 0 16px #ffb2c94d;
-  font-size: clamp(.62rem, 2vw, .8rem);
-  font-weight: 900;
-  line-height: 1.15;
+.urgency[data-closing-soon="true"] .urgencyLabel::before { content: none; }
+.urgencyAlert {
+  font-size: 1.32rem;
+  line-height: 1;
+  color: #fff3cf;
+  text-shadow: 0 0 12px #fff3cf7a;
 }
-.urgencyBuy svg { width: 14px; height: 14px; }
-.urgency:hover .urgencyBuy,.urgency:focus-visible .urgencyBuy { background: #fff; box-shadow: 0 0 20px #ffb2c98a; }
 .countdownBand {
   width: 100%;
   margin-block: 16px 32px;
@@ -598,19 +586,19 @@
 .lot[data-status="closed"] .blurred { filter: blur(3px); }
 .closedTape {
   position: absolute;
-  top: 50%;
+  top: 64%;
   left: 50%;
   width: 115%;
   display: flex;
   justify-content: center;
   gap: clamp(14px, 3vw, 30px);
-  padding-block: 9px;
+  padding-block: 14px;
   overflow: hidden;
   border-block: 1px solid #ffffff6b;
   background: #242424;
   color: #fff;
   box-shadow: 0 5px 15px #0005;
-  transform: translate(-50%, -50%) rotate(-7deg);
+  transform: translate(-50%, -50%) rotate(-5deg);
   pointer-events: none;
 }
 .closedTape > span {
@@ -620,12 +608,17 @@
   letter-spacing: .09em;
   white-space: nowrap;
 }
+.lotDetails[data-closing-soon="true"] { background: linear-gradient(180deg,#fff1f3,#eaf4fb 82%); }
 .closingSoon {
+  position: relative;
+  margin-bottom: 14px;
+  border: 1px solid #e17081;
+  border-radius: 8px;
   display: grid;
   gap: 8px;
   padding: 14px clamp(17px, 3.2vw, 29px);
-  color: #831c32;
-  background: #fff2f5;
+  color: #fff;
+  background: linear-gradient(108deg,#a40e24,#d1203a,#a90f27);
   font-size: .85rem;
   letter-spacing: .07em;
 }
@@ -634,7 +627,7 @@
   overflow: hidden;
   height: 8px;
   border-radius: 999px;
-  background: #efd5dc;
+  background: #5d081e85;
 }
 .closingTrack > span {
   position: relative;
@@ -642,7 +635,7 @@
   width: 90%;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, var(--event-red-deep), #da5b75);
+  background: linear-gradient(90deg,#ff8799,#ffedf2);
   box-shadow: 0 0 12px #d34d6f8a;
 }
 .urgency .urgencyClosingTrack {

@@ -35,13 +35,13 @@ function Lot({ title, availability, status, closingSoon = false, children }: {
         </div>
         <span className={styles.lotBadge}>{lotLabels[status]}</span>
       </header>
-      {closingSoon && (
-        <div className={styles.closingSoon}>
-          <strong>LOTE 01 ENCERRA EM BREVE</strong>
-          <span className={styles.closingTrack} aria-hidden="true"><span /></span>
-        </div>
-      )}
-      <div className={styles.lotDetails}>
+      <div className={styles.lotDetails} data-closing-soon={closingSoon || undefined}>
+        {closingSoon && (
+          <div className={styles.closingSoon}>
+            <strong>LOTE 01 ENCERRA EM BREVE</strong>
+            <span className={styles.closingTrack} aria-hidden="true"><span /></span>
+          </div>
+        )}
         <div className={`${styles.ticketGrid} ${unavailable ? styles.blurred : ""}`} aria-hidden={unavailable || undefined}>
           {children}
         </div>
@@ -137,8 +137,9 @@ export default function TicketOffer({ initialTime, purchaseLink, checkout, child
 
   return (
     <>
-      <a href={firstOpen ? purchaseLink : "#ingressos"} className={`${layout.urgencyBar} ${styles.urgency}`} data-closing-soon={firstOpen || undefined}>
+      <a href="#ingressos" className={`${layout.urgencyBar} ${styles.urgency}`} data-closing-soon={firstOpen || undefined}>
         <span className={`${layout.urgencyLabel} ${styles.urgencyLabel}`}>
+          {firstOpen && <span className={styles.urgencyAlert} aria-hidden="true">⚠︎</span>}
           <span>
             {zeroOpen ? "LOTE ZERO LIBERADO" : "LOTE 01 ENCERRA EM BREVE"}
             {zeroOpen && <small>Virada em 12/12 às 19h</small>}
@@ -146,12 +147,7 @@ export default function TicketOffer({ initialTime, purchaseLink, checkout, child
         </span>
         {zeroOpen && <span className={layout.timer} role="timer" aria-live="off">{clock}</span>}
         {zeroOpen && countdownStarted && <span className={styles.urgencyProgress} aria-hidden="true" style={{ width: `${lotProgress * 100}%` }} />}
-        {firstOpen && (
-          <>
-            <span className={styles.urgencyBuy}>GARANTE TEU INGRESSO <ArrowRight /></span>
-            <span className={`${styles.closingTrack} ${styles.urgencyClosingTrack}`} aria-hidden="true"><span /></span>
-          </>
-        )}
+        {firstOpen && <span className={`${styles.closingTrack} ${styles.urgencyClosingTrack}`} aria-hidden="true"><span /></span>}
       </a>
       {zeroOpen && (
         <div className={styles.countdownBand}>
