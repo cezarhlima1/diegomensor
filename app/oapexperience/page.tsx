@@ -84,8 +84,8 @@ const faqs = [
   },
 ];
 
-function BuyLink({ children }: { children: string }) {
-  return <a className={`${layout.cta} ${styles.button}`} href="#ingressos">{children}<ArrowRight className={layout.ctaArrow} aria-hidden="true" /></a>;
+function BuyLink({ children, href }: { children: string; href: string }) {
+  return <a className={`${layout.cta} ${styles.button}`} href={href}>{children}<ArrowRight className={layout.ctaArrow} aria-hidden="true" /></a>;
 }
 
 function Checklist({ items }: { items: string[] }) {
@@ -101,6 +101,7 @@ export default async function OapExperiencePage({ searchParams }: {
   const campaignCheckout = utm_source === "whatsapp" && utm_medium === "grupo" && utm_campaign === "destrave_dezembro"
     ? whatsappGroupCheckout
     : undefined;
+  const purchaseLink = campaignCheckout ?? defaultCheckout;
 
   return (
     <div id="oap-experience" className={`destrave-theme ${layout.page} ${styles.theme}`}>
@@ -159,7 +160,7 @@ export default async function OapExperiencePage({ searchParams }: {
               </article>
             ))}
           </div>
-          <div className={layout.action}><BuyLink>QUERO GARANTIR MEU INGRESSO</BuyLink></div>
+          <div className={layout.action}><BuyLink href={purchaseLink}>QUERO GARANTIR MEU INGRESSO</BuyLink></div>
         </section>
 
         <section className={`${layout.section} ${styles.dark}`}>
@@ -169,7 +170,7 @@ export default async function OapExperiencePage({ searchParams }: {
               {problems.map(item => <li key={item}><span aria-hidden="true">×</span><strong>{item}</strong></li>)}
             </ul>
             <p className={`${layout.problemConclusion} ${styles.conclusion}`}>O problema é que a tua oficina cresceu, mas talvez a tua gestão não tenha acompanhado esse crescimento.</p>
-            <BuyLink>{managementAction}</BuyLink>
+            <BuyLink href={purchaseLink}>{managementAction}</BuyLink>
           </div>
         </section>
 
@@ -202,7 +203,7 @@ export default async function OapExperiencePage({ searchParams }: {
             ))}
           </div>
           <div className={layout.action}>
-            <BuyLink>QUERO VIVER ESSA EXPERIÊNCIA</BuyLink>
+            <BuyLink href={purchaseLink}>QUERO VIVER ESSA EXPERIÊNCIA</BuyLink>
           </div>
         </section>
 
@@ -224,7 +225,7 @@ export default async function OapExperiencePage({ searchParams }: {
               <p>Hoje, além de estar à frente de duas oficinas, ajudo outros empresários a organizarem seus processos, terem controle sobre suas equipes e construírem empresas mais lucrativas, que não dependam deles pra tudo.</p>
               <p>E no dia <strong>30 de janeiro, em Blumenau</strong>, quero estar <strong>CARA A CARA</strong> contigo pra compartilhar o que aprendi e aplico todos os dias dentro das minhas oficinas.</p>
               <p className={styles.authorStatement}><strong>Sem teoria bonita. Gestão de verdade, pra quem vive a realidade de uma oficina.</strong></p>
-              <BuyLink>QUERO PARTICIPAR DA IMERSÃO</BuyLink>
+              <BuyLink href={purchaseLink}>QUERO PARTICIPAR DA IMERSÃO</BuyLink>
             </div>
           </div>
         </section>
@@ -232,7 +233,7 @@ export default async function OapExperiencePage({ searchParams }: {
         <section className={`${layout.section} ${styles.manifesto}`}>
           <div className={layout.container} data-motion>
             <h2><em>2027</em> NÃO É ANO PRA AMADOR.</h2>
-            <div className={layout.action}><BuyLink>{managementAction}</BuyLink></div>
+            <div className={layout.action}><BuyLink href={purchaseLink}>{managementAction}</BuyLink></div>
           </div>
         </section>
 
@@ -245,7 +246,7 @@ export default async function OapExperiencePage({ searchParams }: {
             </div>
             <p className={`${layout.eventFormat} ${styles.eventFormat}`}>100% PRESENCIAL</p>
           </div>
-          <TicketOffer initialTime={Date.now()} checkout={{
+          <TicketOffer initialTime={Date.now()} purchaseLink={purchaseLink} checkout={{
             zeroSingle: campaignCheckout ?? (process.env.OAP_CHECKOUT_ZERO_INDIVIDUAL?.trim() || defaultCheckout),
             zeroDouble: campaignCheckout ?? (process.env.OAP_CHECKOUT_ZERO_DUPLO?.trim() || defaultCheckout),
             firstSingle: campaignCheckout ?? (process.env.OAP_CHECKOUT_LOTE_01_INDIVIDUAL?.trim() || defaultCheckout),
@@ -271,7 +272,7 @@ export default async function OapExperiencePage({ searchParams }: {
             <p className={styles.eyebrow}>OAP EXPERIENCE — SEGUNDA EDIÇÃO</p>
             <h2>TUA OFICINA CRESCEU. AGORA É A TUA VEZ DE <em>EVOLUIR COMO EMPRESÁRIO.</em></h2>
             <p className={styles.finalDate}>30.01.2027 | BLUMENAU/SC</p>
-            <BuyLink>QUERO PARTICIPAR</BuyLink>
+            <BuyLink href={purchaseLink}>QUERO PARTICIPAR</BuyLink>
           </div>
         </section>
       </main>

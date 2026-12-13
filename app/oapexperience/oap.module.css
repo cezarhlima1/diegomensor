@@ -544,6 +544,31 @@
 .theme .light .ticket .button:not(:disabled):hover { background: #064b88; }
 .theme .light .checkoutStatus { color: #395e7a; font-size: .78rem; margin-top: .38rem; }
 .blurred { filter: blur(6px); opacity: .48; pointer-events: none; user-select: none; }
+.lot[data-status="closed"] { filter: grayscale(1); }
+.lot[data-status="closed"] .blurred { filter: blur(3px); }
+.closingSoon {
+  display: grid;
+  gap: 8px;
+  padding: 14px clamp(17px, 3.2vw, 29px);
+  color: #831c32;
+  background: #fff2f5;
+  font-size: .85rem;
+  letter-spacing: .07em;
+}
+.closingTrack {
+  display: block;
+  overflow: hidden;
+  height: 8px;
+  border-radius: 999px;
+  background: #efd5dc;
+}
+.closingTrack > span {
+  display: block;
+  width: 90%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--event-red-deep), #c9485f);
+}
 .lockOverlay {
   position: absolute;
   inset: 0;

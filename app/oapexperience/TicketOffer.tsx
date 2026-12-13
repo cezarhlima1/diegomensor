@@ -17,13 +17,15 @@ const lotLabels = {
   closed: "Encerrado",
 };
 
-function Lot({ title, availability, status, children }: {
+function Lot({ title, availability, status, closingSoon = false, children }: {
   title: string;
   availability: string;
   status: keyof typeof lotLabels;
+  closingSoon?: boolean;
   children: ReactNode;
 }) {
   const locked = status === "locked";
+  const unavailable = status !== "open";
   return (
     <article className={styles.lot} data-status={status}>
       <header className={styles.lotHeader}>
@@ -33,8 +35,14 @@ function Lot({ title, availability, status, children }: {
         </div>
         <span className={styles.lotBadge}>{lotLabels[status]}</span>
       </header>
+      {closingSoon && (
+        <div className={styles.closingSoon}>
+          <strong>LOTE 01 ENCERRA EM BREVE</strong>
+          <span className={styles.closingTrack} aria-hidden="true"><span /></span>
+        </div>
+      )}
       <div className={styles.lotDetails}>
-        <div className={`${styles.ticketGrid} ${locked ? styles.blurred : ""}`} aria-hidden={locked || undefined}>
+        <div className={`${styles.ticketGrid} ${unavailable ? styles.blurred : ""}`} aria-hidden={unavailable || undefined}>
           {children}
         </div>
         {locked && (
@@ -83,7 +91,7 @@ function Ticket({ seats, price, note, href, active }: {
   );
 }
 
-export default function TicketOffer({ initialTime, checkout, children }: { initialTime: number; checkout: Checkout; children: ReactNode }) {
+export default function TicketOffer({ initialTime, purchaseLink, checkout, children }: { initialTime: number; purchaseLink: string; checkout: Checkout; children: ReactNode }) {
   const now = useClock(initialTime);
   const countdownStarted = now >= zeroStarts;
   const zeroOpen = now < firstStarts;
@@ -109,9 +117,16 @@ export default function TicketOffer({ initialTime, checkout, children }: { initi
   );
 
   const firstLot = (
-    <Lot key="first" title="Lote 01" availability="Disponível a partir de 12/12, às 19h." status={firstOpen ? "open" : "locked"}>
+    <Lot key="first" title="Lote 01" availability="Disponível a partir de 12/12, às 19h." status={firstOpen ? "open" : "locked"} closingSoon={firstOpen}>
       <Ticket seats={1} price={497} active={firstOpen} href={checkout.firstSingle} />
-      <Ticket seats={2} price={597} active={firstOpen} href={checkout.firstDouble} />
+      <Ticket seats={2} price={697} active={firstOpen} href={checkout.firstDouble} />
+    </Lot>
+  );
+
+  const secondLot = (
+    <Lot key="second" title="Lote 02" availability="Abertura a definir." status="locked">
+      <Ticket seats={1} price={597} active={false} />
+      <Ticket seats={2} price={697} active={false} />
     </Lot>
   );
 
@@ -142,11 +157,11 @@ export default function TicketOffer({ initialTime, checkout, children }: { initi
         </div>
       )}
       <div id="lotes" className={styles.lots}>
-        {zeroOpen ? <>{zeroLot}{firstLot}</> : <>{firstLot}{zeroLot}</>}
+        {zeroOpen ? [zeroLot, firstLot, secondLot] : [firstLot, secondLot, zeroLot]}
       </div>
       {children}
       {zeroOpen && <div className={layout.action}>
-        <a href="#lotes" className={`${layout.cta} ${styles.button}`}>GARANTE TEU INGRESSO ANTES DA VIRADA DE LOTE<ArrowRight className={layout.ctaArrow} aria-hidden="true" /></a>
+        <a href={purchaseLink} className={`${layout.cta} ${styles.button}`}>GARANTE TEU INGRESSO ANTES DA VIRADA DE LOTE<ArrowRight className={layout.ctaArrow} aria-hidden="true" /></a>
       </div>}
     </>
   );
