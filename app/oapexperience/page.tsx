@@ -59,7 +59,13 @@ const bonuses = [
 
 const managementAction = "Quero gestão pra minha oficina em 2027";
 const defaultCheckout = "https://payfast.greenn.com.br/pre-checkout/212568?o_wbJNpw=1";
-const whatsappGroupCheckout = `${defaultCheckout}&utm_source=whatsapp&utm_medium=grupo&utm_campaign=destrave_dezembro`;
+const checkoutChannels = [
+  ["whatsapp", "grupo"],
+  ["meta", "trafego_pago"],
+  ["instagram", "stories"],
+  ["whatsapp", "direto"],
+  ["manychat", "automacao"],
+];
 
 const openingPhotos = [
   { file: "diego-com-a-turma", alt: "Diego Mensor ao lado do quadro, diante dos participantes" },
@@ -98,8 +104,9 @@ export default async function OapExperiencePage({ searchParams }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const { utm_source, utm_medium, utm_campaign } = await searchParams;
-  const campaignCheckout = utm_source === "whatsapp" && utm_medium === "grupo" && utm_campaign === "destrave_dezembro"
-    ? whatsappGroupCheckout
+  const channel = checkoutChannels.find(([source, medium]) => source === utm_source && medium === utm_medium);
+  const campaignCheckout = channel && utm_campaign === "destrave_dezembro"
+    ? `${defaultCheckout}&utm_source=${channel[0]}&utm_medium=${channel[1]}&utm_campaign=${utm_campaign}`
     : undefined;
   const purchaseLink = campaignCheckout ?? defaultCheckout;
 

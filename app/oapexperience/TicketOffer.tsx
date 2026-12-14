@@ -139,9 +139,9 @@ export default function TicketOffer({ initialTime, purchaseLink, checkout, child
     <>
       <a href="#ingressos" className={`${layout.urgencyBar} ${styles.urgency}`} data-closing-soon={firstOpen || undefined}>
         <span className={`${layout.urgencyLabel} ${styles.urgencyLabel}`}>
-          {firstOpen && <span className={styles.urgencyAlert} aria-hidden="true">⚠︎</span>}
+          {firstOpen && <span className={styles.urgencyAlert} aria-hidden="true">🚨</span>}
           <span>
-            {zeroOpen ? "LOTE ZERO LIBERADO" : "LOTE 01 ENCERRA EM BREVE"}
+            {zeroOpen ? "LOTE ZERO LIBERADO" : "GARANTA O VALOR DO LOTE 01 ANTES DA VIRADA!"}
             {zeroOpen && <small>Virada em 12/12 às 19h</small>}
           </span>
         </span>
